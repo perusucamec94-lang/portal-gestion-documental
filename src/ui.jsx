@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { createRoot } from "react-dom/client";
 import {
   Search, ShieldCheck, FileText, Upload, LogIn, LogOut, Trash2,
   QrCode, UserRound, ExternalLink, Download, LockKeyhole
@@ -187,4 +186,5 @@ function App() {
     <footer><span>© {new Date().getFullYear()} · {title}</span><span>Portal independiente de gestión documental</span></footer></>;
 }
 
-createRoot(document.getElementById("root")).render(<React.StrictMode><App/></React.StrictMode>);
+
+export default App;

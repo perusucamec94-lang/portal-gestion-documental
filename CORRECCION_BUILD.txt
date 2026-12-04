@@ -1,0 +1,1 @@
+Corrección aplicada: src/ui.jsx ahora exporta App como exportación predeterminada y ya no monta la aplicación por su cuenta. src/main.jsx queda como único punto de montaje de React. Esto corrige el error de Vercel: default is not exported by src/ui.jsx.
