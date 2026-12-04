@@ -51,10 +51,11 @@ const upload = multer({
   }
 });
 function auth(req, res, next) {
-  const token = (req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  const token = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
   try {
     if (!token) throw new Error("missing");
     req.admin = jwt.verify(token, process.env.JWT_SECRET);
+    if (req.admin.role !== "admin") throw new Error("invalid role");
     next();
   } catch { res.status(401).json({ error: "Sesión no válida. Inicia sesión nuevamente." }); }
 }
@@ -63,7 +64,7 @@ function safeRecord(r) {
     id: r._id, documentNumber: r.documentNumber, dni: r.dni, holderName: r.holderName,
     issueDate: r.issueDate, renewalDate: r.renewalDate, modality: r.modality,
     restriction: r.restriction, expiryDate: r.expiryDate, status: r.status,
-    pdfName: r.pdfName, pdfFileId: r.pdfFileId, hasPhoto: Boolean(r.photoFileId)
+    pdfName: r.pdfName, pdfFileId: r.pdfFileId, photoFileId: r.photoFileId, hasPhoto: Boolean(r.photoFileId)
   };
 }
 async function storeFile(file, contentType) {
@@ -138,6 +139,8 @@ app.get("/api/files/:id", async (req, res) => {
     const file = await mongoose.connection.db.collection("originalPdfs.files").findOne({ _id: id });
     if (!file) return res.status(404).send("Archivo no encontrado");
     res.set("Content-Type", file.contentType || "application/octet-stream");
+    res.set("X-Content-Type-Options", "nosniff");
+    res.set("Cache-Control", "private, no-store");
     res.set("Content-Disposition", `inline; filename="${encodeURIComponent(file.filename || "documento")}"`);
     bucket.openDownloadStream(id).pipe(res);
   } catch { res.status(400).send("Identificador de archivo inválido"); }

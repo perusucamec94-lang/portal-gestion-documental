@@ -1,0 +1,25 @@
+ACTUALIZACIÓN DEL PORTAL DE GESTIÓN DOCUMENTAL
+
+1. Sube el contenido de este proyecto al repositorio GitHub existente y confirma los cambios.
+2. En Vercel, espera el nuevo despliegue y comprueba que aparezca Ready.
+3. El acceso administrativo ya no aparece en la página pública. Entra manualmente en:
+   https://TU-DOMINIO/gestion-privada
+4. Variables de entorno necesarias en Vercel (Production):
+   - ADMIN_EMAIL
+   - ADMIN_PASSWORD_HASH (hash bcrypt, no la contraseña en texto)
+   - JWT_SECRET (secreto aleatorio largo)
+   - MONGODB_URI (cadena de conexión de MongoDB Atlas)
+5. El código necesita MONGODB_URI para guardar registros y archivos en MongoDB/GridFS.
+   Si no está configurada, las consultas y registros no podrán usar la base de datos.
+6. Por seguridad, rota la contraseña del administrador y JWT_SECRET que se mostraron
+   durante la configuración. Actualiza las variables y vuelve a desplegar.
+
+Cambios incluidos:
+- Corregida la lectura del encabezado Authorization: Bearer para evitar sesiones inválidas.
+- Comprobación del rol administrativo en el token.
+- Panel de administración separado en la ruta privada /gestion-privada, sin botón público.
+- Sesión de administración conservada en sessionStorage durante la pestaña.
+- Resultado de consulta con fotografía opcional, datos, QR descargable y enlace al PDF original.
+- El PDF cargado se conserva como archivo original; el portal no fabrica ni altera documentos oficiales.
+
+Importante: utiliza el portal únicamente para documentos que tengas autorización para gestionar.
