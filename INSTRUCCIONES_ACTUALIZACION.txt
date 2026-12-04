@@ -23,3 +23,12 @@ Cambios incluidos:
 - El PDF cargado se conserva como archivo original; el portal no fabrica ni altera documentos oficiales.
 
 Importante: utiliza el portal únicamente para documentos que tengas autorización para gestionar.
+
+
+COMPROBACIÓN DE MONGODB ATLAS DESDE VERCEL
+- En MongoDB Atlas abre Security > Network Access > IP Access List.
+- La IP añadida automáticamente durante el registro es la IP de tu computadora; no autoriza por sí sola las conexiones desde Vercel.
+- Para una prueba inicial, agrega 0.0.0.0/0 (Allow access from anywhere), después de cambiar la contraseña del usuario de base de datos que quedó expuesta. Esto permite conexiones desde cualquier IP, por lo que utiliza una contraseña larga y exclusiva.
+- Para producción, restringe el acceso con una lista de IPs de salida estáticas si tu plan/arquitectura de Vercel lo permite.
+- Comprueba en el navegador https://TU-DOMINIO/api/health. Debe responder JSON con ok:true y database:"connected".
+- Si aparece error, revisa Runtime Logs de la función en Vercel. No compartas MONGODB_URI ni contraseñas.

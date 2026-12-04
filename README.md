@@ -43,7 +43,7 @@ Aplicación independiente para registrar y consultar archivos PDF originales. No
 4. Despliega.
 
 ## MongoDB Atlas
-Crea una base de datos y permite conexiones desde Vercel. Para una primera prueba puede utilizarse `0.0.0.0/0`, pero se recomienda restringir el acceso según las opciones de red disponibles y aplicar una contraseña fuerte al usuario de base de datos.
+Crea una base de datos y permite conexiones desde Vercel. Vercel no utiliza la IP de tu computadora. Para una prueba inicial puede agregarse `0.0.0.0/0` en Network Access (después de rotar credenciales expuestas y usar una contraseña fuerte); esto permite conexiones desde cualquier IP. Para producción, restringe el acceso mediante IPs de salida estáticas cuando estén disponibles.
 
 ## Seguridad y operación
 - Cambia cualquier secreto de ejemplo antes de publicar.

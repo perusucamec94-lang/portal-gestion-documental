@@ -9,6 +9,23 @@ const title = import.meta.env.VITE_PORTAL_TITLE || "Portal de Gestión Documenta
 const ADMIN_PATH = "/gestion-privada";
 const authHeaders = (token) => ({ Authorization: `Bearer ${token}` });
 
+async function readApiResponse(response) {
+  const raw = await response.text();
+  let data;
+  try {
+    data = raw ? JSON.parse(raw) : {};
+  } catch {
+    throw new Error(
+      `El servidor devolvió una respuesta inesperada (HTTP ${response.status}). ` +
+      "Revisa los registros de la función API en Vercel y la configuración de acceso de MongoDB Atlas."
+    );
+  }
+  if (!response.ok) {
+    throw new Error(data?.error || `La solicitud falló (HTTP ${response.status}).`);
+  }
+  return data;
+}
+
 function Header() {
   return <header className="topbar">
     <a className="brand" href="/" aria-label="Inicio">
@@ -28,8 +45,7 @@ function SearchPage() {
     e.preventDefault(); setBusy(true); setError(""); setRows([]);
     try {
       const r=await fetch(`${API}/records/search?q=${encodeURIComponent(q.trim())}`);
-      const d=await r.json();
-      if(!r.ok) throw new Error(d.error);
+      const d=await readApiResponse(r);
       setRows(d);
       if(!d.length) setError("No se encontraron coincidencias en este portal.");
     } catch(e) { setError(e.message || "No fue posible completar la consulta."); }
@@ -64,7 +80,7 @@ function Result({record:r}) {
   const [qrUrl,setQrUrl]=useState("");
   useEffect(()=>{
     let active=true;
-    fetch(`${API}/records/${r.id}/qr`).then(x=>x.json()).then(x=>{
+    fetch(`${API}/records/${r.id}/qr`).then(readApiResponse).then(x=>{
       if(active){setQr(x.qr||"");setQrUrl(x.url||"");}
     }).catch(()=>{});
     return ()=>{active=false;};
@@ -108,8 +124,8 @@ function Admin({token,onLogout}) {
   const [busy,setBusy]=useState(false);
   async function load(){
     const r=await fetch(`${API}/records`,{headers:authHeaders(token)});
-    const d=await r.json();
-    if(!r.ok){setMsg(d.error||"No se pudieron cargar los registros.");if(r.status===401)onLogout();return;}
+    let d;
+    try { d = await readApiResponse(r); } catch (e) { setMsg(e.message); if(r.status===401)onLogout(); return; }
     setRows(d);
   }
   useEffect(()=>{load();},[]);
@@ -118,14 +134,14 @@ function Admin({token,onLogout}) {
     const form=new FormData(formElement);
     try{
       const r=await fetch(`${API}/records`,{method:"POST",headers:authHeaders(token),body:form});
-      const d=await r.json();if(!r.ok)throw new Error(d.error);
+      const d=await readApiResponse(r);
       setMsg("Registro guardado correctamente.");formElement.reset();await load();
     }catch(e){setMsg(e.message);}finally{setBusy(false);}
   }
   async function remove(id){
     if(!confirm("¿Eliminar este registro y sus archivos?"))return;
     const r=await fetch(`${API}/records/${id}`,{method:"DELETE",headers:authHeaders(token)});
-    const d=await r.json();setMsg(r.ok?"Registro eliminado.":d.error);load();
+    const d=await readApiResponse(r);setMsg("Registro eliminado.");load();
   }
   return <main className="admin-main">
     <div className="admin-title"><div><span className="eyebrow">ACCESO PRIVADO</span><h1>Panel de gestión</h1><p>Registra documentos originales y administra los archivos asociados.</p></div><button className="ghost" onClick={onLogout}><LogOut size={16}/> Salir</button></div>
@@ -162,7 +178,7 @@ function Login({onLogin}) {
     e.preventDefault();setBusy(true);setError("");
     try{
       const r=await fetch(`${API}/auth/login`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});
-      const d=await r.json();if(!r.ok)throw new Error(d.error);
+      const d=await readApiResponse(r);
       onLogin(d.token);
     }catch(e){setError(e.message);}finally{setBusy(false);}
   }
