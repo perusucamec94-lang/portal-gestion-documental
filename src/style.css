@@ -107,13 +107,17 @@ body{background:#eef2f3}
 .public-actions .feature-icon svg{width:17px;height:17px}
 .public-actions strong{font-size:10px}
 .public-actions small{font-size:9px;line-height:1.35}
-.ambient{width:calc((100vw - 820px)/2);min-width:125px;max-width:310px;top:0;bottom:65px;justify-content:space-around;opacity:.8}
+/* Motivos laterales simétricos para el portal independiente */
+.ambient{width:clamp(105px,calc((100vw - 790px)/2),320px);min-width:105px;max-width:320px;top:-24px;bottom:-24px;justify-content:space-around;opacity:.78;overflow:hidden}
 .ambient-left{left:0}.ambient-right{right:0}
-.ambient span.ornament{width:106px;height:116px;border:0;border-radius:0;box-shadow:none;background:transparent;position:relative;color:#65757d;font-size:30px;transform:none}
-.ambient span.ornament:before{content:"";position:absolute;width:72px;height:72px;border:2px solid #aab4b8;border-radius:48% 48% 42% 42%;background:linear-gradient(145deg,#fff9,#dce3e5aa);transform:rotate(45deg);box-shadow:0 5px 15px #243e4b12}
-.ambient span.ornament:after{content:"";position:absolute;width:32px;height:32px;border:5px solid #1686c1;border-left-color:#414b50;border-radius:7px;transform:rotate(45deg)}
-.ambient span.ornament{font-size:0}
-.ambient span.ornament:nth-child(2){width:122px;height:132px}
+.ambient span.ornament{width:108px;height:118px;flex:0 0 118px;border:0;border-radius:0;box-shadow:none;background:transparent;position:relative;display:grid;place-items:center;color:#536d7b;font:800 12px Manrope;letter-spacing:1px;transform:none}
+.ambient span.ornament:before{content:"";position:absolute;width:76px;height:88px;clip-path:polygon(50% 0,91% 18%,88% 72%,50% 100%,12% 72%,9% 18%);border:0;background:linear-gradient(145deg,#ffffffed,#d8e0e3d9);filter:drop-shadow(0 4px 5px #243e4b25)}
+.ambient span.ornament:after{content:"";position:absolute;width:33px;height:33px;border:5px solid #1686c1;border-left-color:#414b50;border-radius:7px;transform:rotate(45deg);opacity:.9}
+.ambient span.ornament:nth-child(odd){transform:translateX(-8px)}
+.ambient-right span.ornament:nth-child(odd){transform:translateX(8px)}
+.ambient span.ornament:nth-child(3){width:124px;height:134px;flex-basis:134px}
+.ambient span.ornament:nth-child(3):before{width:88px;height:100px}
+.ambient span.ornament:first-child,.ambient span.ornament:last-child{opacity:.72}
 .disclaimer{font-size:10px;margin:17px auto 0;padding:0 12px;max-width:790px}
-@media(max-width:900px){.ambient{min-width:95px;width:110px}.ambient span.ornament{transform:scale(.8)}}
+@media(max-width:1050px){.ambient{width:105px;min-width:105px}.ambient span.ornament{transform:scale(.78)}.ambient span.ornament:nth-child(odd){transform:scale(.78)}.ambient-right span.ornament:nth-child(odd){transform:scale(.78)}}
 @media(max-width:640px){.public-main{padding:14px 9px 22px}.public-shell{padding:12px 9px 12px}.public-brand{font-size:7px;letter-spacing:.9px}.public-brandmark{height:42px;width:42px}.hero{padding:19px 10px 13px}.hero h1{font-size:29px}.inner-consult{padding:11px 8px}.public-actions{grid-template-columns:1fr}.public-actions>div{min-height:64px}.ambient{display:none}}
