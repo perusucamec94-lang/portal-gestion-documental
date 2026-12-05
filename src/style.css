@@ -122,14 +122,40 @@ body{background:#eef2f3}
 @media(max-width:1050px){.ambient{width:105px;min-width:105px}.ambient span.ornament{transform:scale(.78)}.ambient span.ornament:nth-child(odd){transform:scale(.78)}.ambient-right span.ornament:nth-child(odd){transform:scale(.78)}}
 @media(max-width:640px){.public-main{padding:14px 9px 22px}.public-shell{padding:12px 9px 12px}.public-brand{font-size:7px;letter-spacing:.9px}.public-brandmark{height:42px;width:42px}.hero{padding:19px 10px 13px}.hero h1{font-size:29px}.inner-consult{padding:11px 8px}.public-actions{grid-template-columns:1fr}.public-actions>div{min-height:64px}.ambient{display:none}}
 
-/* Fondo decorativo con emblemas proporcionados por el proyecto */
-.public-main{overflow:hidden}
-.ambient{position:absolute;z-index:-1;top:-28px;bottom:54px;width:clamp(120px,calc((100vw - 790px)/2),360px);min-width:120px;max-width:360px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;pointer-events:none;opacity:.78;overflow:hidden}
+/* Emblemas laterales en distribución escalonada, como la referencia visual */
+.public-main{position:relative;overflow:hidden}
+.public-shell{position:relative;z-index:2}
+.ambient{
+  position:absolute;z-index:1;top:-34px;bottom:-24px;
+  width:clamp(150px,calc((100vw - 790px)/2),390px);
+  min-width:150px;max-width:390px;
+  display:block;pointer-events:none;opacity:.96;overflow:hidden;
+}
 .ambient-left{left:0}
 .ambient-right{right:0}
-.ambient img{display:block;width:clamp(76px,8.3vw,150px);height:auto;max-height:19%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(30,45,52,.12));opacity:.92}
-.ambient-left img:nth-child(odd){transform:translateX(-8px)}
-.ambient-right img:nth-child(odd){transform:translateX(8px)}
-.ambient img:nth-child(2),.ambient img:nth-child(4){width:clamp(86px,9vw,164px)}
-@media(max-width:1050px){.ambient{width:115px;min-width:115px}.ambient img{width:76px}.ambient img:nth-child(2),.ambient img:nth-child(4){width:84px}}
+.ambient img{
+  position:absolute;display:block;width:clamp(88px,8.5vw,150px);
+  height:auto;max-height:none;object-fit:contain;
+  filter:drop-shadow(0 3px 5px rgba(30,45,52,.13));opacity:.96;
+}
+/* Lado izquierdo: alternancia de altura y desplazamiento horizontal */
+.ambient-left img:nth-child(1){top:-5%;left:8%;width:112px}
+.ambient-left img:nth-child(2){top:5%;left:57%;width:142px}
+.ambient-left img:nth-child(3){top:29%;left:4%;width:136px}
+.ambient-left img:nth-child(4){top:47%;left:58%;width:148px}
+.ambient-left img:nth-child(5){top:72%;left:4%;width:142px}
+.ambient-left img:nth-child(6){top:91%;left:57%;width:145px}
+/* Lado derecho: composición reflejada, con pequeños desfases */
+.ambient-right img:nth-child(1){top:-5%;right:8%;width:112px}
+.ambient-right img:nth-child(2){top:5%;right:57%;width:142px}
+.ambient-right img:nth-child(3){top:29%;right:4%;width:136px}
+.ambient-right img:nth-child(4){top:47%;right:58%;width:148px}
+.ambient-right img:nth-child(5){top:72%;right:4%;width:142px}
+.ambient-right img:nth-child(6){top:91%;right:57%;width:145px}
+@media(max-width:1050px){
+ .ambient{width:150px;min-width:150px}
+ .ambient img{width:94px!important}
+ .ambient-left img:nth-child(2),.ambient-left img:nth-child(4),.ambient-left img:nth-child(6){left:48%}
+ .ambient-right img:nth-child(2),.ambient-right img:nth-child(4),.ambient-right img:nth-child(6){right:48%}
+}
 @media(max-width:640px){.ambient{display:none}}

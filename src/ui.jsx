@@ -52,8 +52,8 @@ function SearchPage() {
     finally { setBusy(false); }
   }
   return <main className="main public-main">
-    <div className="ambient ambient-left" aria-hidden="true">{Array.from({length:5},(_,i)=><img key={`left-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
-    <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:5},(_,i)=><img key={`right-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
+    <div className="ambient ambient-left" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`left-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
+    <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`right-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
     <section className="public-shell">
       <div className="public-brand">
         <div className="public-brandmark"><span>S</span></div>
