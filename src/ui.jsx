@@ -115,7 +115,7 @@ function Result({record:r}) {
     <div className="result-issuer-brand">
       <img src="/images/logo-sucamec.png" alt="Logotipo de referencia incluido en el documento original" />
       <div>
-        <strong>Documento incorporado a este portal oficial</strong>
+        
       </div>
     </div>
     <div className="result-banner"><span>RESULTADO DE BÚSQUEDA</span><strong>verificación de registros sucamec</strong></div>
