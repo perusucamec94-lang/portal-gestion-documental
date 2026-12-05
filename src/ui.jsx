@@ -26,6 +26,16 @@ async function readApiResponse(response) {
   return data;
 }
 
+function Header() {
+  return <header className="topbar">
+    <a className="brand" href="/" aria-label="Inicio">
+      <div className="brandmark">GD</div>
+      <div><strong>{title}</strong><small>Consulta y gestión de documentos digitales</small></div>
+    </a>
+    <span className="topbar-note"><ShieldCheck size={15}/> Consulta documental</span>
+  </header>;
+}
+
 function SearchPage() {
   const [q,setQ]=useState("");
   const [busy,setBusy]=useState(false);
@@ -42,8 +52,8 @@ function SearchPage() {
     finally { setBusy(false); }
   }
   return <main className="main public-main">
-    <div className="ambient ambient-left" aria-hidden="true">{Array.from({length:6},(_,i)=><span className="ornament" key={`left-${i}`}>GD</span>)}</div>
-    <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:6},(_,i)=><span className="ornament" key={`right-${i}`}>GD</span>)}</div>
+    <div className="ambient ambient-left" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`left-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
+    <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`right-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
     <section className="public-shell">
       <div className="public-brand">
         <div className="public-brandmark"><span>S</span></div>
@@ -202,7 +212,7 @@ function App() {
   const [admin,setAdmin]=useState(()=>isAdminPath && Boolean(sessionStorage.getItem("portal_admin_token")));
   function login(t){sessionStorage.setItem("portal_admin_token",t);setToken(t);setAdmin(true);}
   function logout(){sessionStorage.removeItem("portal_admin_token");setToken("");setAdmin(false);window.history.replaceState({}, "", "/");}
-  return <>{isAdminPath ? (admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>) : <SearchPage/>}
+  return <><Header/>{isAdminPath ? (admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>) : <SearchPage/>}
     <footer><span>© {new Date().getFullYear()} · {title}</span><span>Portal independiente de gestión documental</span></footer></>;
 }
 
