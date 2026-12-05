@@ -38,13 +38,14 @@ function Header() {
 
 function SearchPage() {
   const [q,setQ]=useState("");
+  const [documentType,setDocumentType]=useState("DNI");
   const [busy,setBusy]=useState(false);
   const [rows,setRows]=useState([]);
   const [error,setError]=useState("");
   async function search(e) {
     e.preventDefault(); setBusy(true); setError(""); setRows([]);
     try {
-      const r=await fetch(`${API}/records/search?q=${encodeURIComponent(q.trim())}`);
+      const r=await fetch(`${API}/records/search?q=${encodeURIComponent(q.trim())}&type=${encodeURIComponent(documentType)}`);
       const d=await readApiResponse(r);
       setRows(d);
       if(!d.length) setError("No se encontraron coincidencias en este portal.");
@@ -52,23 +53,28 @@ function SearchPage() {
     finally { setBusy(false); }
   }
   return <main className="main public-main">
-    <div className="ambient ambient-left" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`left-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
-    <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`right-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
+    <div className="ambient ambient-left" aria-hidden="true">{Array.from({length:6},(_,i)=><span className="ornament" key={`left-${i}`}>GD</span>)}</div>
+    <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:6},(_,i)=><span className="ornament" key={`right-${i}`}>GD</span>)}</div>
     <section className="public-shell">
-      <div className="public-brand">
-        <div className="public-brandmark"><span>S</span></div>
-        <span>CONSULTA DOCUMENTAL · PORTAL INDEPENDIENTE</span>
-      </div>
       <section className="hero">
         <div className="eyebrow"><span className="pulse"/> ACCESO A DOCUMENTOS REGISTRADOS</div>
         <h1>Consulta de documentos<br/><em>en línea</em></h1>
         <p>Ingresa los datos solicitados para localizar un documento original incorporado a este portal independiente.</p>
         <div className="inner-consult">
           <div className="inner-title">CONSULTA DOCUMENTAL</div>
-          <form className="searchbox" onSubmit={search}>
-            <Search size={21}/>
-            <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Ingresa DNI o número de documento" required minLength={4}/>
+          <form className="searchbox searchbox-stacked" onSubmit={search}>
+            <label className="search-type-label" htmlFor="public-document-type">Tipo de documento</label>
+            <select id="public-document-type" className="document-type-select" value={documentType} onChange={e=>setDocumentType(e.target.value)}>
+              <option value="GUIAS_TRANSITO">GUÍAS DE TRÁNSITO Y RESOLUCIONES – GEPP</option>
+              <option value="DNI">DNI</option>
+              <option value="EXPEDIENTE">NÚMERO DE EXPEDIENTE</option>
+              <option value="LICENCIA">NÚMERO DE LICENCIA</option>
+              <option value="CE">CARNET DE EXTRANJERÍA</option>
+            </select>
+            <div className="search-entry"><Search size={21}/>
+            <input value={q} onChange={e=>setQ(e.target.value)} placeholder={`Ingresa ${documentType === "DNI" ? "DNI" : documentType === "CE" ? "número de carnet de extranjería" : "número de documento"}`} required minLength={4}/>
             <button disabled={busy}>{busy?"Consultando…":"Consultar"}</button>
+            </div>
           </form>
           <div className="privacy"><ShieldCheck size={15}/> Consulta de documentos cargados en este portal independiente.</div>
           <div className="consult-help">
@@ -163,8 +169,9 @@ function Admin({token,onLogout}) {
       <form className="panel form-panel" onSubmit={submit}>
         <h2><Upload size={19}/> Nuevo registro</h2>
         <div className="form-grid">
+          <label>Tipo de documento *<select name="documentType" defaultValue="DNI"><option value="GUIAS_TRANSITO">GUÍAS DE TRÁNSITO Y RESOLUCIONES – GEPP</option><option value="DNI">DNI</option><option value="EXPEDIENTE">NÚMERO DE EXPEDIENTE</option><option value="LICENCIA">NÚMERO DE LICENCIA</option><option value="CE">CARNET DE EXTRANJERÍA</option></select></label>
           <label>N.º de documento *<input name="documentNumber" required/></label>
-          <label>DNI / C.E. *<input name="dni" required/></label>
+          <label>DNI / C.E. del titular *<input name="dni" required/></label>
           <label className="wide">Nombre completo del titular *<input name="holderName" required/></label>
           <label>Fecha de emisión<input name="issueDate" type="date"/></label>
           <label>Fecha de renovación<input name="renewalDate" type="date"/></label>
@@ -212,7 +219,7 @@ function App() {
   const [admin,setAdmin]=useState(()=>isAdminPath && Boolean(sessionStorage.getItem("portal_admin_token")));
   function login(t){sessionStorage.setItem("portal_admin_token",t);setToken(t);setAdmin(true);}
   function logout(){sessionStorage.removeItem("portal_admin_token");setToken("");setAdmin(false);window.history.replaceState({}, "", "/");}
-  return <><Header/>{isAdminPath ? (admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>) : <SearchPage/>}
+  return <>{isAdminPath ? <><Header/>{admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>}</> : <SearchPage/>}
     <footer><span>© {new Date().getFullYear()} · {title}</span><span>Portal independiente de gestión documental</span></footer></>;
 }
 

@@ -58,6 +58,7 @@ async function connectDB() {
   await connecting;
 }
 const RecordSchema = new mongoose.Schema({
+  documentType: { type: String, enum: ["GUIAS_TRANSITO", "DNI", "EXPEDIENTE", "LICENCIA", "CE"], default: "DNI", index: true },
   documentNumber: { type: String, required: true, trim: true, index: true },
   dni: { type: String, required: true, trim: true, index: true },
   holderName: { type: String, required: true, trim: true },
@@ -93,7 +94,7 @@ function auth(req, res, next) {
 }
 function safeRecord(r) {
   return {
-    id: r._id, documentNumber: r.documentNumber, dni: r.dni, holderName: r.holderName,
+    id: r._id, documentType: r.documentType || "DNI", documentNumber: r.documentNumber, dni: r.dni, holderName: r.holderName,
     issueDate: r.issueDate, renewalDate: r.renewalDate, modality: r.modality,
     restriction: r.restriction, expiryDate: r.expiryDate, status: r.status,
     pdfName: r.pdfName, pdfFileId: r.pdfFileId, photoFileId: r.photoFileId, hasPhoto: Boolean(r.photoFileId)
@@ -127,8 +128,12 @@ app.get("/api/records/search", async (req, res) => {
   try {
     await connectDB();
     const q = String(req.query.q || "").trim();
+    const type = String(req.query.type || "DNI");
+    const allowedTypes = ["GUIAS_TRANSITO", "DNI", "EXPEDIENTE", "LICENCIA", "CE"];
+    if (!allowedTypes.includes(type)) return res.status(400).json({ error: "Tipo de documento no válido." });
     if (q.length < 4) return res.status(400).json({ error: "Ingresa al menos 4 caracteres." });
-    const records = await Record.find({ $or: [{ dni: q }, { documentNumber: q }] }).limit(5).sort({ createdAt: -1 });
+    const field = type === "DNI" ? "dni" : "documentNumber";
+    const records = await Record.find({ documentType: type, [field]: q }).limit(5).sort({ createdAt: -1 });
     res.json(records.map(safeRecord));
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
@@ -142,13 +147,14 @@ app.post("/api/records", auth, upload.fields([{ name: "pdf", maxCount: 1 }, { na
     await connectDB();
     const f = req.files?.pdf?.[0];
     if (!f || f.mimetype !== "application/pdf") return res.status(400).json({ error: "Adjunta el PDF original en formato PDF." });
-    const { documentNumber, dni, holderName, issueDate, renewalDate, modality, restriction, expiryDate, status } = req.body;
-    if (!documentNumber || !dni || !holderName) return res.status(400).json({ error: "Número de documento, DNI y titular son obligatorios." });
+    const { documentType, documentNumber, dni, holderName, issueDate, renewalDate, modality, restriction, expiryDate, status } = req.body;
+    const allowedTypes = ["GUIAS_TRANSITO", "DNI", "EXPEDIENTE", "LICENCIA", "CE"];
+    if (!allowedTypes.includes(documentType || "DNI") || !documentNumber || !dni || !holderName) return res.status(400).json({ error: "Tipo, número de documento, DNI y titular son obligatorios." });
     pdfId = await storeFile(f, "application/pdf");
     let photoFileId = "";
     const photo = req.files?.photo?.[0];
     if (photo) photoFileId = await storeFile(photo, photo.mimetype);
-    const record = await Record.create({ documentNumber, dni, holderName, issueDate, renewalDate, modality, restriction, expiryDate, status, pdfFileId: pdfId, pdfName: f.originalname, photoFileId });
+    const record = await Record.create({ documentType: documentType || "DNI", documentNumber, dni, holderName, issueDate, renewalDate, modality, restriction, expiryDate, status, pdfFileId: pdfId, pdfName: f.originalname, photoFileId });
     res.status(201).json(safeRecord(record));
   } catch (e) { res.status(500).json({ error: e.message }); }
 });

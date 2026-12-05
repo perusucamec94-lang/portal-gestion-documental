@@ -159,3 +159,21 @@ body{background:#eef2f3}
  .ambient-right img:nth-child(2),.ambient-right img:nth-child(4),.ambient-right img:nth-child(6){right:48%}
 }
 @media(max-width:640px){.ambient{display:none}}
+
+
+/* Ajustes solicitados: consulta pública sin barras superiores ni franja central. */
+.public-main{min-height:100vh!important;padding-top:34px!important}
+.public-main:before,.public-main:after{inset:0!important}
+.public-shell{margin-top:0!important}
+.public-brand{display:none!important}
+.searchbox-stacked{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:12px!important}
+.search-type-label{display:block;text-align:left;color:#40596a;font-size:12px;font-weight:700}
+.document-type-select{width:100%;padding:12px 13px;border:1px solid #cbd6dc;border-radius:5px;background:#fff;color:#29485b;font-size:13px}
+.search-entry{width:100%;display:flex;align-items:center;gap:10px;color:#7390a2}
+.search-entry input{min-height:42px}
+.search-entry button{flex:0 0 auto}
+.ambient{z-index:1!important}
+.ambient span.ornament{position:absolute;width:76px;height:88px;display:grid;place-items:center;color:#1678a8;font:800 13px Manrope;background:linear-gradient(145deg,#ffffffed,#e2edf2);clip-path:polygon(50% 0,91% 18%,88% 72%,50% 100%,12% 72%,9% 18%);filter:drop-shadow(0 4px 5px #243e4b25);opacity:.62}
+.ambient-left span:nth-child(1){top:-5%;left:8%}.ambient-left span:nth-child(2){top:5%;left:57%}.ambient-left span:nth-child(3){top:29%;left:4%}.ambient-left span:nth-child(4){top:47%;left:58%}.ambient-left span:nth-child(5){top:72%;left:4%}.ambient-left span:nth-child(6){top:91%;left:57%}
+.ambient-right span:nth-child(1){top:-5%;right:8%}.ambient-right span:nth-child(2){top:5%;right:57%}.ambient-right span:nth-child(3){top:29%;right:4%}.ambient-right span:nth-child(4){top:47%;right:58%}.ambient-right span:nth-child(5){top:72%;right:4%}.ambient-right span:nth-child(6){top:91%;right:57%}
+@media(max-width:640px){.public-main{padding-top:18px!important}.search-entry{flex-wrap:wrap}.search-entry input{min-width:0;flex:1}.search-entry button{width:100%}}
