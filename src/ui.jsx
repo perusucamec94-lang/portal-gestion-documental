@@ -112,17 +112,16 @@ function Result({record:r}) {
     return ()=>{active=false;};
   },[r.id]);
   return <section className="result independent-result">
-    <div className="result-issuer-brand independent-record-brand">
-      <div className="record-brand-mark">GD</div>
-      <div className="record-brand-copy">
-        <strong>PORTAL DE GESTIÓN DOCUMENTAL</strong>
-        <small>Ficha de registro independiente · Datos incorporados al portal</small>
+    <div className="result-issuer-brand">
+      <img src="/images/logo-sucamec.png" alt="Logotipo de referencia incluido en el documento original" />
+      <div>
+        
       </div>
     </div>
-    <div className="result-banner"><span>FICHA DE REGISTRO DOCUMENTAL</span><strong>Información del registro</strong></div>
+    <div className="result-banner"><span>RESULTADO DE BÚSQUEDA</span><strong>verificación de registros sucamec</strong></div>
     <div className="result-head">
       <div><span className="eyebrow">DETALLE DEL REGISTRO</span><h2>{r.holderName}</h2><p>N.º de documento: <b>{r.documentNumber}</b></p></div>
-      <span className={`status ${r.status==="Registrado"?"ok":r.status==="Pendiente"?"pending":"not-current"}`}><i aria-hidden="true"/>{r.status}</span>
+      <span className={`status ${r.status==="Registrado"?"ok":"pending"}`}>{r.status}</span>
     </div>
     <div className="result-body">
       <div className="details">
