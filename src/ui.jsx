@@ -212,7 +212,7 @@ function App() {
   const [admin,setAdmin]=useState(()=>isAdminPath && Boolean(sessionStorage.getItem("portal_admin_token")));
   function login(t){sessionStorage.setItem("portal_admin_token",t);setToken(t);setAdmin(true);}
   function logout(){sessionStorage.removeItem("portal_admin_token");setToken("");setAdmin(false);window.history.replaceState({}, "", "/");}
-  return <><Header/>{isAdminPath ? (admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>) : <SearchPage/>}
+  return <>{isAdminPath ? (admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>) : <SearchPage/>}
     <footer><span>© {new Date().getFullYear()} · {title}</span><span>Portal independiente de gestión documental</span></footer></>;
 }
 
