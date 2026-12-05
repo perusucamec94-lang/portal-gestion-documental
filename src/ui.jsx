@@ -120,8 +120,7 @@ function Result({record:r}) {
     </div>
     <div className="result-banner"><span>RESULTADO DE BÚSQUEDA</span><strong>verificación de registros sucamec</strong></div>
     <div className="result-head">
-      <div><span className="eyebrow">DETALLE DEL REGISTRO</span><h2>{r.holderName}</h2><p>N.º de documento: <b>{r.documentNumber}</b></p></div>
-      <span className={`status ${r.status==="Registrado"?"ok":"pending"}`}>{r.status}</span>
+      <div><span className="eyebrow">DETALLE DEL REGISTRO</span><h2>{r.holderName}</h2><p>N.º de licencia: <b>{r.documentNumber}</b></p></div>
     </div>
     <div className="result-body">
       <div className="details">
@@ -131,8 +130,7 @@ function Result({record:r}) {
         <Detail label="Modalidad" value={r.modality}/>
         <Detail label="Restricción" value={r.restriction}/>
         <Detail label="Vencimiento" value={r.expiryDate}/>
-        <Detail label="Domicilio" value={r.address}/>
-        <Detail label="Otros identificadores" value={(r.identifiers || []).filter(x => x !== r.documentNumber && x !== r.dni).join(" · ")}/>
+        <Detail label="Número de expediente" value={r.expediente}/>
       </div>
       <div className="result-side">
         {r.hasPhoto && <img className="holder-photo" src={`${API}/files/${r.photoFileId}`} alt="Fotografía asociada al registro"/>}
