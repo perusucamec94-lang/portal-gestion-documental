@@ -37,7 +37,8 @@ function Header() {
 }
 
 function SearchPage() {
-  const [q,setQ]=useState("");\n  const [searchType,setSearchType]=useState("dni");
+  const [q,setQ]=useState("");
+  const [searchType,setSearchType]=useState("dni");
   const [busy,setBusy]=useState(false);
   const [rows,setRows]=useState([]);
   const [error,setError]=useState("");
