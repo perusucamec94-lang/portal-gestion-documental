@@ -6,6 +6,9 @@ Aplicación independiente para registrar y consultar archivos PDF originales. No
 - Consulta pública por DNI o número de documento.
 - Panel administrativo con JWT.
 - Carga de PDF original y fotografía opcional.
+- Extracción inicial de texto y campos frecuentes desde PDF con texto seleccionable.
+- Búsqueda por DNI, número principal y otros identificadores asociados.
+- Edición de metadatos y reemplazo del PDF/fotografía desde el panel.
 - Almacenamiento de archivos en MongoDB GridFS.
 - QR que abre el PDF original almacenado.
 - Interfaz responsive en español.
@@ -53,6 +56,7 @@ Crea una base de datos y permite conexiones desde Vercel. Vercel no utiliza la I
 - Configura copias de seguridad de MongoDB.
 - El endpoint público de búsqueda solo devuelve metadatos básicos; evalúa si esos datos pueden publicarse legalmente antes de cargar información personal.
 - Los PDF se conservan como archivos cargados; el sistema no modifica ni certifica su contenido.
+- Los PDF escaneados como imagen requieren OCR; esta versión avisa cuando no encuentra texto seleccionable. Los datos extraídos siempre deben revisarse antes de registrar.
 - El QR abre el archivo almacenado en este portal. No equivale a una validación oficial de la entidad emisora.
 
 ## Límites actuales

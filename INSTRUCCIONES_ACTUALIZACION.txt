@@ -40,3 +40,14 @@ NOTA DE ESTA CORRECCIÓN
 - El endpoint /api/health y el panel mostrarán un mensaje de diagnóstico sin revelar la URI ni la contraseña.
 - Este ZIP no contiene credenciales. Debes conservar MONGODB_URI como Secret en Vercel.
 - Si aparece “MongoDB rechazó la autenticación”, la contraseña guardada en Atlas y la de MONGODB_URI no coinciden; el código no puede recuperar ni adivinar esa contraseña.
+
+
+MEJORA DE REGISTRO DESDE PDF (VERSIÓN INICIAL)
+- El panel permite seleccionar un PDF y solicitar extracción automática de texto.
+- Se rellenan campos frecuentes cuando el PDF contiene texto seleccionable.
+- Los identificadores detectados y los que se añadan manualmente quedan asociados al mismo registro.
+- La búsqueda pública compara el valor ingresado con DNI, número principal y lista de identificadores.
+- El panel permite editar los datos, reemplazar el PDF/fotografía y eliminar registros.
+- La extracción automática no puede leer todavía PDF escaneados como imagen; en ese caso muestra una advertencia y deja completar los campos manualmente.
+- Revisa siempre los datos extraídos antes de guardar. No se modifica el PDF original.
+- Se añadió la dependencia pdf-parse; ejecuta npm install antes de desplegar.
