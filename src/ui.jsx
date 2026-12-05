@@ -37,7 +37,7 @@ function Header() {
 }
 
 function SearchPage() {
-  const [q,setQ]=useState("");
+  const [q,setQ]=useState("");\n  const [searchType,setSearchType]=useState("dni");
   const [busy,setBusy]=useState(false);
   const [rows,setRows]=useState([]);
   const [error,setError]=useState("");
@@ -52,12 +52,12 @@ function SearchPage() {
     finally { setBusy(false); }
   }
   return <main className="main public-main">
-    <div className="ambient ambient-left" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`left-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
-    <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`right-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
+    <div className="ambient ambient-left" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`left-${i}`} src="/images/emblema-portal.svg" alt=""/>)}</div>
+    <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`right-${i}`} src="/images/emblema-portal.svg" alt=""/>)}</div>
     <section className="public-shell">
       <div className="public-brand">
-        <div className="public-brandmark"><span>S</span></div>
-        <span>CONSULTA DOCUMENTAL · PORTAL INDEPENDIENTE</span>
+        <div className="public-brandmark"><span>GD</span></div>
+        <span>PORTAL INDEPENDIENTE DE GESTIÓN DOCUMENTAL</span>
       </div>
       <section className="hero">
         <div className="eyebrow"><span className="pulse"/> ACCESO A DOCUMENTOS REGISTRADOS</div>
@@ -67,7 +67,7 @@ function SearchPage() {
           <div className="inner-title">CONSULTA DOCUMENTAL</div>
           <form className="searchbox" onSubmit={search}>
             <Search size={21}/>
-            <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Ingresa DNI o número de documento" required minLength={4}/>
+            <input value={q} onChange={e=>setQ(e.target.value)} placeholder={searchType==="dni"?"Ingresa el DNI o C.E.":"Ingresa el número de documento"} required minLength={4}/>
             <button disabled={busy}>{busy?"Consultando…":"Consultar"}</button>
           </form>
           <div className="privacy"><ShieldCheck size={15}/> Consulta de documentos cargados en este portal independiente.</div>
@@ -77,9 +77,10 @@ function SearchPage() {
           </div>
         </div>
         <div className="public-actions">
-          <div><span className="feature-icon"><FileText/></span><strong>Archivo digital</strong><small>Acceso al PDF original incorporado al registro.</small></div>
-          <div><span className="feature-icon"><QrCode/></span><strong>Código QR</strong><small>Acceso directo al archivo digital asociado.</small></div>
-          <div><span className="feature-icon"><LockKeyhole/></span><strong>Gestión privada</strong><small>Administración separada mediante acceso protegido.</small></div>
+          <div><span className="feature-icon"><Search/></span><strong>Consulta de registros</strong><small>Búsqueda en los datos incorporados a este portal.</small></div>
+          <div><span className="feature-icon"><FileText/></span><strong>Archivo digital</strong><small>Acceso al PDF original asociado al registro.</small></div>
+          <div><span className="feature-icon"><QrCode/></span><strong>Código QR</strong><small>Acceso al archivo digital asociado.</small></div>
+          <a href="/gestion-privada"><span className="feature-icon"><LockKeyhole/></span><strong>Gestión privada</strong><small>Administración del portal mediante acceso protegido.</small></a>
         </div>
       </section>
     </section>
@@ -212,7 +213,7 @@ function App() {
   const [admin,setAdmin]=useState(()=>isAdminPath && Boolean(sessionStorage.getItem("portal_admin_token")));
   function login(t){sessionStorage.setItem("portal_admin_token",t);setToken(t);setAdmin(true);}
   function logout(){sessionStorage.removeItem("portal_admin_token");setToken("");setAdmin(false);window.history.replaceState({}, "", "/");}
-  return <><Header/>{isAdminPath ? (admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>) : <SearchPage/>}
+  return <>{isAdminPath && <Header/>}{isAdminPath ? (admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>) : <SearchPage/>}
     <footer><span>© {new Date().getFullYear()} · {title}</span><span>Portal independiente de gestión documental</span></footer></>;
 }
 
