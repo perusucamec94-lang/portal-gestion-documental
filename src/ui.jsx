@@ -57,7 +57,7 @@ function SearchPage() {
     <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`right-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
     <section className="public-shell">
       <div className="public-brand" aria-label="Identidad del portal independiente">
-        <img className="public-brand-emblem" src="/images/emblema-portal.svg" alt="Emblema del portal independiente" />
+        <img className="public-brand-emblem" src="/images/escudo-sucamec.png" alt="Escudo mostrado como referencia visual; portal independiente" />
         <span>PORTAL INDEPENDIENTE DE GESTIÓN DOCUMENTAL</span>
       </div>
       {!rows.length && <section className="hero">
@@ -112,6 +112,13 @@ function Result({record:r}) {
     return ()=>{active=false;};
   },[r.id]);
   return <section className="result independent-result">
+    <div className="result-issuer-brand">
+      <img src="/images/logo-sucamec.png" alt="Logotipo de referencia incluido en el documento original" />
+      <div>
+        <strong>Documento incorporado a este portal independiente</strong>
+        <small>El logotipo se muestra como referencia visual; no acredita validación oficial.</small>
+      </div>
+    </div>
     <div className="result-banner"><span>RESULTADO DE BÚSQUEDA</span><strong>Registro encontrado en este portal independiente</strong></div>
     <div className="result-head">
       <div><span className="eyebrow">DETALLE DEL REGISTRO</span><h2>{r.holderName}</h2><p>N.º de documento: <b>{r.documentNumber}</b></p></div>
