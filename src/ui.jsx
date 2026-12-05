@@ -26,16 +26,6 @@ async function readApiResponse(response) {
   return data;
 }
 
-function Header() {
-  return <header className="topbar">
-    <a className="brand" href="/" aria-label="Inicio">
-      <div className="brandmark">GD</div>
-      <div><strong>{title}</strong><small>Consulta y gestión de documentos digitales</small></div>
-    </a>
-    <span className="topbar-note"><ShieldCheck size={15}/> Consulta documental</span>
-  </header>;
-}
-
 function SearchPage() {
   const [q,setQ]=useState("");
   const [busy,setBusy]=useState(false);
