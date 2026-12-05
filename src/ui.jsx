@@ -56,9 +56,8 @@ function SearchPage() {
     <div className="ambient ambient-left" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`left-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
     <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`right-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
     <section className="public-shell">
-      <div className="public-brand">
-        <div className="public-brandmark"><span>S</span></div>
-        <span>CONSULTA DOCUMENTAL · PORTAL INDEPENDIENTE</span>
+      <div className="public-brand" aria-label="Escudo del portal">
+        <img className="public-brand-emblem" src="/images/escudo-sucamec.png" alt="Escudo" />
       </div>
       <section className="hero">
         <div className="eyebrow"><span className="pulse"/> ACCESO A DOCUMENTOS REGISTRADOS</div>
@@ -223,7 +222,7 @@ function App() {
   const [admin,setAdmin]=useState(()=>isAdminPath && Boolean(sessionStorage.getItem("portal_admin_token")));
   function login(t){sessionStorage.setItem("portal_admin_token",t);setToken(t);setAdmin(true);}
   function logout(){sessionStorage.removeItem("portal_admin_token");setToken("");setAdmin(false);window.history.replaceState({}, "", "/");}
-  return <><Header/>{isAdminPath ? (admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>) : <SearchPage/>}
+  return <>{isAdminPath && <Header/>}{isAdminPath ? (admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>) : <SearchPage/>}
     <footer><span>© {new Date().getFullYear()} · {title}</span><span>Portal independiente de gestión documental</span></footer></>;
 }
 

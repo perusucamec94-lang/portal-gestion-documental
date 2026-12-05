@@ -168,3 +168,35 @@ body{background:#eef2f3}
 .document-query-row input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#18354b;padding:9px 0}
 .document-query-row button{flex:0 0 auto}
 @media(max-width:640px){.document-query-row{flex-wrap:wrap}.document-query-row input{min-width:calc(100% - 40px)}.document-query-row button{width:100%}}
+
+
+/* Ajuste solicitado: consulta pública sin barra superior ni marca textual central */
+.public-main{
+  min-height:100vh;
+  padding-top:24px;
+}
+.public-main:before,
+.public-main:after{
+  inset:0;
+}
+.public-shell{
+  margin-top:0;
+}
+.public-brand{
+  margin:0 auto 12px;
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.public-brand-emblem{
+  display:block;
+  width:52px;
+  height:52px;
+  object-fit:contain;
+}
+@media(max-width:640px){
+  .public-main{min-height:100vh;padding-top:14px}
+  .public-brand{min-height:44px;margin-bottom:9px}
+  .public-brand-emblem{width:44px;height:44px}
+}
