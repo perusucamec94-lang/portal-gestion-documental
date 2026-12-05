@@ -159,36 +159,67 @@ function Admin({token,onLogout}) {
   const [editing,setEditing]=useState("");
   const [extracting,setExtracting]=useState(false);
   const [extractionNote,setExtractionNote]=useState("");
+  const [extractionReady,setExtractionReady]=useState(false);
+
   async function load(){
     const r=await fetch(`${API}/records`,{headers:authHeaders(token)});
     try { setRows(await readApiResponse(r)); }
     catch (e) { setMsg(e.message); if(r.status===401)onLogout(); }
   }
   useEffect(()=>{load();},[]);
+
   function fillForm(fields={}, identifiers=[]) {
     const form=document.getElementById("record-form");
     if (!form) return;
     for (const [key,value] of Object.entries(fields)) {
       const input=form.elements.namedItem(key);
-      if (input && value) input.value=value;
+      if (input) input.value=value || "";
     }
     const ids=form.elements.namedItem("identifiersText");
-    if(ids && identifiers.length) ids.value=identifiers.join(", ");
+    if(ids) ids.value=(identifiers||[]).join(", ");
   }
+
   async function inspectPdf(file) {
+    setExtractionReady(false);
+    setExtractionNote("");
     if(!file)return;
-    setExtracting(true);setExtractionNote("Analizando el PDF…");
+    if(file.type!=="application/pdf"){
+      setExtractionNote("Selecciona un archivo PDF válido.");
+      return;
+    }
+    setExtracting(true);
+    setExtractionNote("Analizando el PDF y detectando sus datos…");
     const body=new FormData();body.append("pdf",file);
     try {
       const r=await fetch(`${API}/records/extract`,{method:"POST",headers:authHeaders(token),body});
       const d=await readApiResponse(r);
       if(d.fields) fillForm(d.fields,d.identifiers||[]);
-      setExtractionNote(d.warning || (d.readable ? "Lectura completada. Revisa y corrige los datos antes de guardar." : "No se pudo extraer texto de este PDF."));
-    } catch(e) { setExtractionNote(e.message); }
-    finally { setExtracting(false); }
+      const f=d.fields||{};
+      const hasData=Boolean(
+        (d.identifiers||[]).length ||
+        f.documentNumber || f.dni || f.holderName
+      );
+      setExtractionReady(Boolean(d.readable && hasData));
+      setExtractionNote(d.warning || (
+        hasData
+          ? "Lectura completada. Los datos detectados se guardarán automáticamente."
+          : "El PDF contiene texto, pero no se reconocieron identificadores suficientes para habilitar la consulta. No se registró todavía."
+      ));
+    } catch(e) {
+      setExtractionNote(e.message || "No se pudo analizar el PDF.");
+    } finally { setExtracting(false); }
   }
+
   async function submit(e){
-    e.preventDefault();const formElement=e.currentTarget;setBusy(true);setMsg("");
+    e.preventDefault();
+    const formElement=e.currentTarget;
+    const pdf=formElement.elements.namedItem("pdf")?.files?.[0];
+    const photo=formElement.elements.namedItem("photo")?.files?.[0];
+    if(!editing && !pdf){setMsg("Selecciona el PDF original.");return;}
+    if(!editing && !photo){setMsg("Selecciona la fotografía de la persona.");return;}
+    if(!editing && !extractionReady){setMsg("Primero selecciona un PDF legible y espera a que termine la extracción automática. Si es un PDF escaneado, esta versión todavía no puede leerlo mediante OCR.");return;}
+
+    setBusy(true);setMsg("");
     const form=new FormData(formElement);
     const idText=String(form.get("identifiersText")||"");
     form.set("identifiers",JSON.stringify(idText.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean)));
@@ -198,11 +229,15 @@ function Admin({token,onLogout}) {
       const r=await fetch(url,{method:editing?"PUT":"POST",headers:authHeaders(token),body:form});
       await readApiResponse(r);
       setMsg(editing?"Registro actualizado correctamente.":"Registro guardado correctamente.");
-      formElement.reset();setEditing("");setExtractionNote("");await load();
-    }catch(e){setMsg(e.message);}finally{setBusy(false);}
+      formElement.reset();setEditing("");setExtractionNote("");setExtractionReady(false);await load();
+    }catch(e){setMsg(e.message);}
+    finally{setBusy(false);}
   }
+
   function editRecord(r){
-    setEditing(r.id);setMsg("");setExtractionNote("Editando registro. Si seleccionas un PDF nuevo, se reemplazará el archivo anterior.");
+    setEditing(r.id);setMsg("");
+    setExtractionReady(true);
+    setExtractionNote("Editando registro. Puedes reemplazar el PDF o la fotografía; si no seleccionas un archivo nuevo, se conservará el existente.");
     fillForm({
       documentNumber:r.documentNumber,dni:r.dni,holderName:r.holderName,issueDate:r.issueDate,
       renewalDate:r.renewalDate,modality:r.modality,expiryDate:r.expiryDate,
@@ -210,45 +245,78 @@ function Admin({token,onLogout}) {
     },r.identifiers||[]);
     document.getElementById("record-form")?.scrollIntoView({behavior:"smooth",block:"start"});
   }
+
   async function remove(id){
     if(!confirm("¿Eliminar este registro y sus archivos?"))return;
-    try { const r=await fetch(`${API}/records/${id}`,{method:"DELETE",headers:authHeaders(token)});await readApiResponse(r);setMsg("Registro eliminado.");load(); }
-    catch(e){setMsg(e.message);}
+    try {
+      const r=await fetch(`${API}/records/${id}`,{method:"DELETE",headers:authHeaders(token)});
+      await readApiResponse(r);setMsg("Registro eliminado.");load();
+    } catch(e){setMsg(e.message);}
   }
+
   function cancelEdit(){
-    setEditing("");setExtractionNote("");document.getElementById("record-form")?.reset();
+    setEditing("");setExtractionNote("");setExtractionReady(false);
+    document.getElementById("record-form")?.reset();
   }
+
   return <main className="admin-main">
-    <div className="admin-title"><div><span className="eyebrow">ACCESO PRIVADO</span><h1>Panel de gestión</h1><p>Sube documentos, revisa los datos detectados y administra tus registros.</p></div><button className="ghost" onClick={onLogout}><LogOut size={16}/> Salir</button></div>
+    <div className="admin-title">
+      <div><span className="eyebrow">ACCESO PRIVADO</span><h1>Panel de gestión</h1><p>Registra documentos cargando únicamente el PDF y la fotografía. Los datos se extraen automáticamente cuando el PDF contiene texto legible.</p></div>
+      <button className="ghost" onClick={onLogout}><LogOut size={16}/> Salir</button>
+    </div>
     <div className="admin-grid">
       <form id="record-form" className="panel form-panel" onSubmit={submit}>
         <h2><Upload size={19}/> {editing?"Editar registro":"Nuevo registro desde PDF"}</h2>
         <div className="form-grid">
-          <label className="wide">PDF original *<input name="pdf" type="file" accept="application/pdf" required={!editing} onChange={e=>inspectPdf(e.target.files?.[0])}/><small>Sube el PDF original. El sistema intentará extraer los datos automáticamente.</small></label>
+          <label className="wide">PDF original *
+            <input name="pdf" type="file" accept="application/pdf,.pdf" required={!editing} onChange={e=>inspectPdf(e.target.files?.[0])}/>
+            <small>Selecciona el documento PDF. El sistema intentará extraer automáticamente los datos e identificadores.</small>
+          </label>
+          <label className="wide">Fotografía de la persona *
+            <input name="photo" type="file" accept="image/*" required={!editing}/>
+            <small>La fotografía se guarda por separado; el PDF original no se modifica.</small>
+          </label>
           {extracting&&<p className="wide muted">Analizando documento…</p>}
           {extractionNote&&<div className="wide notice">{extractionNote}</div>}
-          <label>Tipo de documento<select name="documentType" defaultValue="OTRO"><option value="OTRO">Detectar / Otro</option><option value="GUIAS">Guía o resolución</option><option value="DNI">DNI</option><option value="EXPEDIENTE">Expediente</option><option value="LICENCIA">Licencia</option><option value="CE">Carnet de extranjería</option></select></label>
-          <label>N.º principal<input name="documentNumber"/></label>
-          <label>DNI / C.E.<input name="dni"/></label>
-          <label className="wide">Nombre completo del titular<input name="holderName"/></label>
-          <label>Fecha de emisión<input name="issueDate" type="date"/></label>
-          <label>Fecha de renovación<input name="renewalDate" type="date"/></label>
-          <label>Modalidad<input name="modality"/></label>
-          <label>Vencimiento<input name="expiryDate" type="date"/></label>
-          <label>Restricción<input name="restriction"/></label>
-          <label>Estado<select name="status" defaultValue="Registrado"><option>Registrado</option><option>Pendiente</option><option>No vigente</option></select></label>
-          <label className="wide">Domicilio / dirección<input name="address"/></label>
-          <label className="wide">Otros identificadores de consulta<input name="identifiersText" placeholder="Separados por coma: expediente, licencia, guía, resolución…"/><small>Todos estos números podrán localizar el mismo registro.</small></label>
-          <label className="wide">Fotografía asociada (opcional)<input name="photo" type="file" accept="image/*"/><small>La foto se almacena como archivo separado; no se altera el PDF original.</small></label>
         </div>
-        <button className="primary full" disabled={busy||extracting}>{busy?(editing?"Actualizando…":"Guardando…"):(editing?"Guardar cambios":"Registrar documento")}</button>
+
+        {/* Datos ocultos: se completan únicamente con la extracción automática o al editar un registro. */}
+        <input type="hidden" name="documentType" defaultValue="OTRO"/>
+        <input type="hidden" name="documentNumber" defaultValue=""/>
+        <input type="hidden" name="dni" defaultValue=""/>
+        <input type="hidden" name="holderName" defaultValue=""/>
+        <input type="hidden" name="issueDate" defaultValue=""/>
+        <input type="hidden" name="renewalDate" defaultValue=""/>
+        <input type="hidden" name="modality" defaultValue=""/>
+        <input type="hidden" name="expiryDate" defaultValue=""/>
+        <input type="hidden" name="restriction" defaultValue=""/>
+        <input type="hidden" name="status" defaultValue="Registrado"/>
+        <input type="hidden" name="address" defaultValue=""/>
+        <input type="hidden" name="identifiersText" defaultValue=""/>
+
+        <button className="primary full" disabled={busy||extracting||(!editing&&!extractionReady)}>
+          {busy?(editing?"Actualizando…":"Guardando…"):(editing?"Guardar cambios":"Registrar documento")}
+        </button>
         {editing&&<button type="button" className="ghost full" onClick={cancelEdit}>Cancelar edición</button>}
         {msg&&<div className="notice">{msg}</div>}
       </form>
-      <section className="panel"><h2><FileText size={19}/> Registros recientes</h2><div className="record-list">
-        {rows.map(r=><div className="record-row" key={r.id}><div><strong>{r.holderName}</strong><small>{r.documentNumber} · {r.identifiers?.join(" / ") || r.dni}</small><div className="record-row-actions"><button type="button" className="ghost" onClick={()=>editRecord(r)}>Editar</button><button type="button" className="icon-btn danger" onClick={()=>remove(r.id)} title="Eliminar"><Trash2 size={17}/></button></div></div></div>)}
-        {!rows.length&&<p className="muted">Todavía no hay registros.</p>}
-      </div></section>
+
+      <section className="panel">
+        <h2><FileText size={19}/> Registros recientes</h2>
+        <div className="record-list">
+          {rows.map(r=><div className="record-row" key={r.id}>
+            <div>
+              <strong>{r.holderName || "Documento registrado"}</strong>
+              <small>{r.documentNumber || r.pdfName} · {(r.identifiers||[]).join(" / ") || r.dni || "Sin identificadores detectados"}</small>
+              <div className="record-row-actions">
+                <button type="button" className="ghost" onClick={()=>editRecord(r)}>Editar</button>
+                <button type="button" className="icon-btn danger" onClick={()=>remove(r.id)} title="Eliminar"><Trash2 size={17}/></button>
+              </div>
+            </div>
+          </div>)}
+          {!rows.length&&<p className="muted">Todavía no hay registros.</p>}
+        </div>
+      </section>
     </div>
   </main>;
 }
