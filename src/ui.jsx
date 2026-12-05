@@ -45,7 +45,7 @@ function SearchPage() {
   async function search(e) {
     e.preventDefault(); setBusy(true); setError(""); setRows([]);
     try {
-      const r=await fetch(`${API}/records/search?q=${encodeURIComponent(q.trim())}&type=${encodeURIComponent(documentType)}`);
+      const r=await fetch(`${API}/records/search?q=${encodeURIComponent(q.trim())}`);
       const d=await readApiResponse(r);
       setRows(d);
       if(!d.length) setError("No se encontraron coincidencias en este portal.");
@@ -53,33 +53,38 @@ function SearchPage() {
     finally { setBusy(false); }
   }
   return <main className="main public-main">
-    <div className="ambient ambient-left" aria-hidden="true">{Array.from({length:6},(_,i)=><span className="ornament" key={`left-${i}`}>GD</span>)}</div>
-    <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:6},(_,i)=><span className="ornament" key={`right-${i}`}>GD</span>)}</div>
+    <div className="ambient ambient-left" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`left-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
+    <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`right-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
     <section className="public-shell">
+      <div className="public-brand">
+        <div className="public-brandmark"><span>S</span></div>
+        <span>CONSULTA DOCUMENTAL · PORTAL INDEPENDIENTE</span>
+      </div>
       <section className="hero">
         <div className="eyebrow"><span className="pulse"/> ACCESO A DOCUMENTOS REGISTRADOS</div>
         <h1>Consulta de documentos<br/><em>en línea</em></h1>
         <p>Ingresa los datos solicitados para localizar un documento original incorporado a este portal independiente.</p>
         <div className="inner-consult">
           <div className="inner-title">CONSULTA DOCUMENTAL</div>
-          <form className="searchbox searchbox-stacked" onSubmit={search}>
-            <label className="search-type-label" htmlFor="public-document-type">Tipo de documento</label>
-            <select id="public-document-type" className="document-type-select" value={documentType} onChange={e=>setDocumentType(e.target.value)}>
-              <option value="GUIAS_TRANSITO">GUÍAS DE TRÁNSITO Y RESOLUCIONES – GEPP</option>
+          <form className="searchbox searchbox-document" onSubmit={search}>
+            <label className="document-type-label" htmlFor="document-type">Tipo de documento</label>
+            <select id="document-type" className="document-type-select" value={documentType} onChange={e=>setDocumentType(e.target.value)}>
+              <option value="GUIAS">GUÍAS DE TRÁNSITO Y RESOLUCIONES – GEPP</option>
               <option value="DNI">DNI</option>
               <option value="EXPEDIENTE">NÚMERO DE EXPEDIENTE</option>
               <option value="LICENCIA">NÚMERO DE LICENCIA</option>
               <option value="CE">CARNET DE EXTRANJERÍA</option>
             </select>
-            <div className="search-entry"><Search size={21}/>
-            <input value={q} onChange={e=>setQ(e.target.value)} placeholder={`Ingresa ${documentType === "DNI" ? "DNI" : documentType === "CE" ? "número de carnet de extranjería" : "número de documento"}`} required minLength={4}/>
-            <button disabled={busy}>{busy?"Consultando…":"Consultar"}</button>
+            <div className="document-query-row">
+              <Search size={21}/>
+              <input value={q} onChange={e=>setQ(e.target.value)} placeholder={documentType==="DNI"?"Ingresa DNI":documentType==="CE"?"Ingresa número de carnet de extranjería":documentType==="EXPEDIENTE"?"Ingresa número de expediente":documentType==="LICENCIA"?"Ingresa número de licencia":"Ingresa número de guía o resolución"} required minLength={4}/>
+              <button disabled={busy}>{busy?"Consultando…":"Consultar"}</button>
             </div>
           </form>
           <div className="privacy"><ShieldCheck size={15}/> Consulta de documentos cargados en este portal independiente.</div>
           <div className="consult-help">
             <strong>¿Cómo realizar una consulta?</strong>
-            <p>Escribe el número de DNI o el número de documento y pulsa <b>Consultar</b>. Si existe un registro coincidente, podrás revisar sus datos y abrir el PDF original asociado.</p>
+            <p>Selecciona el tipo de documento, escribe el número correspondiente y pulsa <b>Consultar</b>. Si existe un registro coincidente, podrás revisar sus datos y abrir el PDF original asociado.</p>
           </div>
         </div>
         <div className="public-actions">
@@ -169,9 +174,8 @@ function Admin({token,onLogout}) {
       <form className="panel form-panel" onSubmit={submit}>
         <h2><Upload size={19}/> Nuevo registro</h2>
         <div className="form-grid">
-          <label>Tipo de documento *<select name="documentType" defaultValue="DNI"><option value="GUIAS_TRANSITO">GUÍAS DE TRÁNSITO Y RESOLUCIONES – GEPP</option><option value="DNI">DNI</option><option value="EXPEDIENTE">NÚMERO DE EXPEDIENTE</option><option value="LICENCIA">NÚMERO DE LICENCIA</option><option value="CE">CARNET DE EXTRANJERÍA</option></select></label>
           <label>N.º de documento *<input name="documentNumber" required/></label>
-          <label>DNI / C.E. del titular *<input name="dni" required/></label>
+          <label>DNI / C.E. *<input name="dni" required/></label>
           <label className="wide">Nombre completo del titular *<input name="holderName" required/></label>
           <label>Fecha de emisión<input name="issueDate" type="date"/></label>
           <label>Fecha de renovación<input name="renewalDate" type="date"/></label>
@@ -219,7 +223,7 @@ function App() {
   const [admin,setAdmin]=useState(()=>isAdminPath && Boolean(sessionStorage.getItem("portal_admin_token")));
   function login(t){sessionStorage.setItem("portal_admin_token",t);setToken(t);setAdmin(true);}
   function logout(){sessionStorage.removeItem("portal_admin_token");setToken("");setAdmin(false);window.history.replaceState({}, "", "/");}
-  return <>{isAdminPath ? <><Header/>{admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>}</> : <SearchPage/>}
+  return <><Header/>{isAdminPath ? (admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>) : <SearchPage/>}
     <footer><span>© {new Date().getFullYear()} · {title}</span><span>Portal independiente de gestión documental</span></footer></>;
 }
 
