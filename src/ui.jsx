@@ -62,7 +62,7 @@ function SearchPage() {
       </div>
       {!rows.length && <section className="hero">
         <div className="eyebrow"><span className="pulse"/> ACCESO A DOCUMENTOS REGISTRADOS</div>
-        <h1>Consulta de documentos<br/><em>en línea</em></h1>
+        <h1>INGRESO AL SISTEMA SEL<br/><em>en línea</em></h1>
         <p>Ingrese los datos requeridos para realizar la consulta y verificar la información del documento registrado en nuestra plataforma digital.</p>
         <div className="inner-consult">
           <div className="inner-title">CONSULTA DOCUMENTAL</div>
