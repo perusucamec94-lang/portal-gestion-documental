@@ -32,3 +32,11 @@ COMPROBACIÓN DE MONGODB ATLAS DESDE VERCEL
 - Para producción, restringe el acceso con una lista de IPs de salida estáticas si tu plan/arquitectura de Vercel lo permite.
 - Comprueba en el navegador https://TU-DOMINIO/api/health. Debe responder JSON con ok:true y database:"connected".
 - Si aparece error, revisa Runtime Logs de la función en Vercel. No compartas MONGODB_URI ni contraseñas.
+
+
+NOTA DE ESTA CORRECCIÓN
+- La conexión ahora limpia espacios/comillas accidentales al leer MONGODB_URI.
+- Añade authSource=admin si no está especificado, adecuado para usuarios SCRAM de Atlas.
+- El endpoint /api/health y el panel mostrarán un mensaje de diagnóstico sin revelar la URI ni la contraseña.
+- Este ZIP no contiene credenciales. Debes conservar MONGODB_URI como Secret en Vercel.
+- Si aparece “MongoDB rechazó la autenticación”, la contraseña guardada en Atlas y la de MONGODB_URI no coinciden; el código no puede recuperar ni adivinar esa contraseña.

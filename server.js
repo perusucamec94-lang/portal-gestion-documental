@@ -15,13 +15,45 @@ app.use(express.json({ limit: "1mb" }));
 
 let bucket;
 let connecting;
+
+function buildMongoUri() {
+  let uri = String(process.env.MONGODB_URI || "").trim();
+  // Evita fallos cuando el valor se pega accidentalmente entre comillas en Vercel.
+  if ((uri.startsWith('"') && uri.endsWith('"')) || (uri.startsWith("'") && uri.endsWith("'"))) {
+    uri = uri.slice(1, -1).trim();
+  }
+  if (!uri) throw new Error("Falta configurar MONGODB_URI en Vercel (Production).");
+  // Los usuarios SCRAM creados en Atlas autentican contra la base admin.
+  if (!/[?&]authSource=/i.test(uri)) {
+    uri += (uri.includes("?") ? "&" : "?") + "authSource=admin";
+  }
+  return uri;
+}
+
+function explainMongoError(error) {
+  const message = String(error?.message || "");
+  if (error?.code === 18 || /authentication failed|bad auth/i.test(message)) {
+    return new Error("MongoDB rechazó la autenticación. Verifica que el usuario de Database Access y la contraseña de MONGODB_URI sean exactamente los mismos. Si cambiaste la contraseña en Atlas, pulsa Update User y actualiza MONGODB_URI en Vercel.");
+  }
+  if (/not authorized|IP.*whitelist|whitelist|network access/i.test(message)) {
+    return new Error("MongoDB bloqueó la conexión por Network Access. Revisa la IP Access List de MongoDB Atlas.");
+  }
+  return new Error(`No se pudo conectar con MongoDB: ${message || "error desconocido"}`);
+}
+
 async function connectDB() {
   if (mongoose.connection.readyState === 1 && bucket) return;
-  if (!process.env.MONGODB_URI) throw new Error("Falta configurar MONGODB_URI");
+  const uri = buildMongoUri();
   if (!connecting) {
-    connecting = mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 7000, maxPoolSize: 10 }).then(() => {
-      bucket = new GridFSBucket(mongoose.connection.db, { bucketName: "originalPdfs" });
-    }).finally(() => { connecting = null; });
+    connecting = mongoose.connect(uri, { serverSelectionTimeoutMS: 10000, connectTimeoutMS: 10000, maxPoolSize: 10 })
+      .then(() => {
+        bucket = new GridFSBucket(mongoose.connection.db, { bucketName: "originalPdfs" });
+      })
+      .catch((error) => {
+        bucket = undefined;
+        throw explainMongoError(error);
+      })
+      .finally(() => { connecting = null; });
   }
   await connecting;
 }
