@@ -81,7 +81,7 @@ function SearchPage() {
               <button disabled={busy}>{busy?"Consultando…":"Consultar"}</button>
             </div>
           </form>
-          <div className="privacy"><ShieldCheck size={15}/> Consulta de documentos cargados en este portal independiente.</div>
+          <div className="privacy"><ShieldCheck size={15}/> Consulta oficial y verificación de documentos registrados en el sistema.</div>
           <div className="consult-help">
             <strong>¿Cómo realizar una consulta?</strong>
             <p>Selecciona el tipo de documento, escribe el número correspondiente y pulsa <b>Consultar</b>. Si existe un registro coincidente, podrás revisar sus datos y abrir el PDF original asociado.</p>
@@ -143,7 +143,7 @@ function Result({record:r}) {
         </div>
       </div>
     </div>
-    <div className="result-foot"><ShieldCheck size={15}/> Los datos se muestran según el registro incorporado a este portal. Consulta el PDF original adjunto para revisar su contenido.</div>
+    <div className="result-foot"><ShieldCheck size={15}/> información registrada para consulta y verificación documental. revise el PDF adjunto para acceder al documento original.</div>
   </section>;
 }
 function Detail({label,value}) {
