@@ -52,11 +52,11 @@ function SearchPage() {
     finally { setBusy(false); }
   }
   return <main className="main public-main">
-    <div className="ambient ambient-left" aria-hidden="true"><span className="ornament">S</span><span className="ornament">S</span><span className="ornament">S</span></div>
-    <div className="ambient ambient-right" aria-hidden="true"><span className="ornament">S</span><span className="ornament">S</span><span className="ornament">S</span></div>
+    <div className="ambient ambient-left" aria-hidden="true"><span className="ornament">GD</span><span className="ornament">GD</span><span className="ornament">GD</span><span className="ornament">GD</span><span className="ornament">GD</span></div>
+    <div className="ambient ambient-right" aria-hidden="true"><span className="ornament">GD</span><span className="ornament">GD</span><span className="ornament">GD</span><span className="ornament">GD</span><span className="ornament">GD</span></div>
     <section className="public-shell">
       <div className="public-brand">
-        <div className="public-brandmark"><span>S</span></div>
+        <div className="public-brandmark"><span>GD</span></div>
         <span>CONSULTA DOCUMENTAL · PORTAL INDEPENDIENTE</span>
       </div>
       <section className="hero">
