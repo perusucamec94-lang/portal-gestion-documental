@@ -52,17 +52,17 @@ function SearchPage() {
     finally { setBusy(false); }
   }
   return <main className="main public-main">
-    <div className="ambient ambient-left" aria-hidden="true"><span>GD</span><span>GD</span><span>GD</span></div>
-    <div className="ambient ambient-right" aria-hidden="true"><span>GD</span><span>GD</span><span>GD</span></div>
+    <div className="ambient ambient-left" aria-hidden="true"><span className="ornament">S</span><span className="ornament">S</span><span className="ornament">S</span></div>
+    <div className="ambient ambient-right" aria-hidden="true"><span className="ornament">S</span><span className="ornament">S</span><span className="ornament">S</span></div>
     <section className="public-shell">
       <div className="public-brand">
-        <div className="public-brandmark">GD</div>
-        <span>PORTAL INDEPENDIENTE DE GESTIÓN DOCUMENTAL</span>
+        <div className="public-brandmark"><span>S</span></div>
+        <span>CONSULTA DOCUMENTAL · PORTAL INDEPENDIENTE</span>
       </div>
       <section className="hero">
-        <div className="eyebrow"><span className="pulse"/> SERVICIO DE CONSULTA</div>
+        <div className="eyebrow"><span className="pulse"/> ACCESO A DOCUMENTOS REGISTRADOS</div>
         <h1>Consulta de documentos<br/><em>en línea</em></h1>
-        <p>Busca un registro por DNI o número de documento y accede al archivo digital original que fue incorporado a este portal.</p>
+        <p>Ingresa los datos solicitados para localizar un documento original incorporado a este portal independiente.</p>
         <div className="inner-consult">
           <div className="inner-title">CONSULTA DOCUMENTAL</div>
           <form className="searchbox" onSubmit={search}>
