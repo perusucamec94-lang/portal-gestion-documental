@@ -56,10 +56,11 @@ function SearchPage() {
     <div className="ambient ambient-left" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`left-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
     <div className="ambient ambient-right" aria-hidden="true">{Array.from({length:6},(_,i)=><img key={`right-${i}`} src="/images/escudo-sucamec.png" alt=""/>)}</div>
     <section className="public-shell">
-      <div className="public-brand" aria-label="Escudo del portal">
-        <img className="public-brand-emblem" src="/images/escudo-sucamec.png" alt="Escudo" />
+      <div className="public-brand" aria-label="Identidad del portal independiente">
+        <img className="public-brand-emblem" src="/images/emblema-portal.svg" alt="Emblema del portal independiente" />
+        <span>PORTAL INDEPENDIENTE DE GESTIÓN DOCUMENTAL</span>
       </div>
-      <section className="hero">
+      {!rows.length && <section className="hero">
         <div className="eyebrow"><span className="pulse"/> ACCESO A DOCUMENTOS REGISTRADOS</div>
         <h1>Consulta de documentos<br/><em>en línea</em></h1>
         <p>Ingresa los datos solicitados para localizar un documento original incorporado a este portal independiente.</p>
@@ -91,10 +92,11 @@ function SearchPage() {
           <div><span className="feature-icon"><QrCode/></span><strong>Código QR</strong><small>Acceso directo al archivo digital asociado.</small></div>
           <div><span className="feature-icon"><LockKeyhole/></span><strong>Gestión privada</strong><small>Administración separada mediante acceso protegido.</small></div>
         </div>
-      </section>
+      </section>}
     </section>
     {error&&<div className="notice search-notice">{error}</div>}
     {rows.map(r=><Result key={r.id} record={r}/>)}
+    {rows.length>0 && <button className="new-search" onClick={()=>{setRows([]);setQ("");setError("");window.scrollTo({top:0,behavior:"smooth"});}}>Nueva consulta</button>}
     <p className="disclaimer">Este es un portal independiente de gestión documental. No pertenece ni representa a una entidad pública y no sustituye la validación ante la entidad emisora.</p>
   </main>;
 }
@@ -109,10 +111,10 @@ function Result({record:r}) {
     }).catch(()=>{});
     return ()=>{active=false;};
   },[r.id]);
-  return <section className="result">
-    <div className="result-banner"><span>RESULTADO DE CONSULTA</span><strong>Documento registrado en el portal</strong></div>
+  return <section className="result independent-result">
+    <div className="result-banner"><span>RESULTADO DE BÚSQUEDA</span><strong>Registro encontrado en este portal independiente</strong></div>
     <div className="result-head">
-      <div><span className="eyebrow">VERIFICACIÓN DE DOCUMENTO</span><h2>{r.holderName}</h2><p>N.º de documento: <b>{r.documentNumber}</b></p></div>
+      <div><span className="eyebrow">DETALLE DEL REGISTRO</span><h2>{r.holderName}</h2><p>N.º de documento: <b>{r.documentNumber}</b></p></div>
       <span className={`status ${r.status==="Registrado"?"ok":"pending"}`}>{r.status}</span>
     </div>
     <div className="result-body">
@@ -135,7 +137,7 @@ function Result({record:r}) {
         </div>
       </div>
     </div>
-    <div className="result-foot"><ShieldCheck size={15}/> El archivo PDF se muestra en su formato original; los datos anteriores corresponden al registro del portal.</div>
+    <div className="result-foot"><ShieldCheck size={15}/> Los datos se muestran según el registro incorporado a este portal. Consulta el PDF original adjunto para revisar su contenido.</div>
   </section>;
 }
 function Detail({label,value}) {
