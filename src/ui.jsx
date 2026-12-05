@@ -58,7 +58,7 @@ function SearchPage() {
     <section className="public-shell">
       <div className="public-brand" aria-label="Identidad del portal independiente">
         <img className="public-brand-emblem" src="/images/escudo-sucamec.png" alt="Escudo mostrado como referencia visual; portal independiente" />
-        <span>PORTAL INDEPENDIENTE DE GESTIÓN DOCUMENTAL</span>
+        <span>VERIFICACIÓN DE DOCUMENTOS EN LÍNEA</span>
       </div>
       {!rows.length && <section className="hero">
         <div className="eyebrow"><span className="pulse"/> ACCESO A DOCUMENTOS REGISTRADOS</div>
@@ -97,7 +97,7 @@ function SearchPage() {
     {error&&<div className="notice search-notice">{error}</div>}
     {rows.map(r=><Result key={r.id} record={r}/>)}
     {rows.length>0 && <button className="new-search" onClick={()=>{setRows([]);setQ("");setError("");window.scrollTo({top:0,behavior:"smooth"});}}>Nueva consulta</button>}
-    <p className="disclaimer">Este es un portal independiente de gestión documental. No pertenece ni representa a una entidad pública y no sustituye la validación ante la entidad emisora.</p>
+    <p className="disclaimer">Este es una verificación de documentos en línea. Pertenecep a una entidad pública.</p>
   </main>;
 }
 
@@ -232,7 +232,7 @@ function App() {
   function login(t){sessionStorage.setItem("portal_admin_token",t);setToken(t);setAdmin(true);}
   function logout(){sessionStorage.removeItem("portal_admin_token");setToken("");setAdmin(false);window.history.replaceState({}, "", "/");}
   return <>{isAdminPath && <Header/>}{isAdminPath ? (admin?<Admin token={token} onLogout={logout}/>:<Login onLogin={login}/>) : <SearchPage/>}
-    <footer><span>© {new Date().getFullYear()} · {title}</span><span>Portal independiente de gestión documental</span></footer></>;
+    <footer><span>© {new Date().getFullYear()} · {title}</span><span>verificación de documentos en línea</span></footer></>;
 }
 
 
