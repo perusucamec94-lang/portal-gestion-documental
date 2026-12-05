@@ -63,7 +63,7 @@ function SearchPage() {
       {!rows.length && <section className="hero">
         <div className="eyebrow"><span className="pulse"/> ACCESO A DOCUMENTOS REGISTRADOS</div>
         <h1>Consulta de documentos<br/><em>en línea</em></h1>
-        <p>Ingresa los datos solicitados para localizar un documento original incorporado a este portal independiente.</p>
+        <p>Ingrese los datos requeridos para realizar la consulta y verificar la información del documento registrado en nuestra plataforma digital.</p>
         <div className="inner-consult">
           <div className="inner-title">CONSULTA DOCUMENTAL</div>
           <form className="searchbox searchbox-document" onSubmit={search}>
