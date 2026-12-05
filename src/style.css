@@ -207,3 +207,145 @@ body{background:#eef2f3}
  .ambient-right span:nth-child(2),.ambient-right span:nth-child(4),.ambient-right span:nth-child(6){right:48%}
 }
 @media(max-width:640px){.ambient{display:none!important}}
+
+
+/* =========================================================
+   AJUSTE FINAL — VISTA PÚBLICA SIN BARRA SUPERIOR
+   Mantiene el portal independiente y centra el formulario.
+   ========================================================= */
+body:has(.public-main) .topbar{
+  display:none !important;
+}
+
+body:has(.public-main){
+  margin:0 !important;
+  min-height:100vh;
+  background:#eef2f3 !important;
+}
+
+.public-main{
+  width:100% !important;
+  max-width:none !important;
+  min-height:100vh !important;
+  margin:0 auto !important;
+  padding:24px 18px 30px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  overflow:hidden !important;
+}
+
+.public-shell{
+  width:min(100%,790px) !important;
+  max-width:790px !important;
+  margin:2px auto 0 !important;
+  padding:17px 18px 19px !important;
+  position:relative !important;
+  z-index:2 !important;
+}
+
+.public-brand{
+  margin:0 auto 13px !important;
+}
+
+.hero{
+  min-height:0 !important;
+  padding:22px 22px 19px !important;
+  border-radius:2px !important;
+  background:#fff !important;
+}
+
+.hero h1{
+  font-size:clamp(29px,4vw,39px) !important;
+  line-height:1.1 !important;
+  margin:12px 0 8px !important;
+}
+
+.hero p{
+  max-width:510px !important;
+  font-size:12px !important;
+  line-height:1.55 !important;
+}
+
+.inner-consult{
+  max-width:100% !important;
+  margin:17px auto 0 !important;
+  padding:13px 13px 14px !important;
+}
+
+.searchbox{
+  max-width:100% !important;
+  margin:14px auto 0 !important;
+}
+
+.public-actions{
+  max-width:100% !important;
+  margin:13px auto 0 !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:10px !important;
+}
+
+.public-actions>div{
+  min-height:75px !important;
+  padding:10px 11px !important;
+  background:#4e585c !important;
+  border-color:#4e585c !important;
+  color:#fff !important;
+}
+
+.public-actions strong,
+.public-actions small{
+  color:#fff !important;
+}
+
+.public-actions .feature-icon{
+  background:#eef4f6 !important;
+  color:#536a76 !important;
+}
+
+.ambient{
+  position:fixed !important;
+  top:0 !important;
+  bottom:0 !important;
+  z-index:0 !important;
+  pointer-events:none !important;
+}
+
+.public-shell,
+.disclaimer,
+.search-notice,
+.result{
+  position:relative !important;
+  z-index:2 !important;
+}
+
+.disclaimer{
+  max-width:790px !important;
+  margin:17px auto 0 !important;
+  font-size:10px !important;
+}
+
+@media(max-width:640px){
+  .public-main{
+    padding:14px 9px 22px !important;
+  }
+  .public-shell{
+    padding:12px 9px !important;
+  }
+  .hero{
+    padding:19px 10px 13px !important;
+  }
+  .hero h1{
+    font-size:29px !important;
+  }
+  .public-actions{
+    grid-template-columns:1fr !important;
+  }
+  .public-actions>div{
+    min-height:64px !important;
+  }
+  .ambient{
+    display:none !important;
+  }
+}
