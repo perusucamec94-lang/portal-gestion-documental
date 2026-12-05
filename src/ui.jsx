@@ -115,11 +115,10 @@ function Result({record:r}) {
     <div className="result-issuer-brand">
       <img src="/images/logo-sucamec.png" alt="Logotipo de referencia incluido en el documento original" />
       <div>
-        <strong>Documento incorporado a este portal independiente</strong>
-        <small>El logotipo se muestra como referencia visual; no acredita validación oficial.</small>
+        <strong>Documento incorporado a este portal oficial</strong>
       </div>
     </div>
-    <div className="result-banner"><span>RESULTADO DE BÚSQUEDA</span><strong>Registro encontrado en este portal independiente</strong></div>
+    <div className="result-banner"><span>RESULTADO DE BÚSQUEDA</span><strong>verificación de registros sucamec</strong></div>
     <div className="result-head">
       <div><span className="eyebrow">DETALLE DEL REGISTRO</span><h2>{r.holderName}</h2><p>N.º de documento: <b>{r.documentNumber}</b></p></div>
       <span className={`status ${r.status==="Registrado"?"ok":"pending"}`}>{r.status}</span>
