@@ -51,27 +51,41 @@ function SearchPage() {
     } catch(e) { setError(e.message || "No fue posible completar la consulta."); }
     finally { setBusy(false); }
   }
-  return <main className="main">
-    <section className="hero">
-      <div className="hero-seal"><div className="seal-mark">GD</div><span>PORTAL DE CONSULTA</span></div>
-      <div className="eyebrow"><span className="pulse"/> CONSULTA DOCUMENTAL</div>
-      <h1>Verificación de documentos<br/><em>en línea</em></h1>
-      <p>Consulta la información asociada a un documento registrado y accede al archivo digital original.</p>
-      <form className="searchbox" onSubmit={search}>
-        <Search size={21}/>
-        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Ingresa DNI o número de documento" required minLength={4}/>
-        <button disabled={busy}>{busy?"Consultando…":"Consultar"}</button>
-      </form>
-      <div className="privacy"><ShieldCheck size={15}/> Consulta de archivos originales cargados en este portal independiente.</div>
+  return <main className="main public-main">
+    <div className="ambient ambient-left" aria-hidden="true"><span>GD</span><span>GD</span><span>GD</span></div>
+    <div className="ambient ambient-right" aria-hidden="true"><span>GD</span><span>GD</span><span>GD</span></div>
+    <section className="public-shell">
+      <div className="public-brand">
+        <div className="public-brandmark">GD</div>
+        <span>PORTAL INDEPENDIENTE DE GESTIÓN DOCUMENTAL</span>
+      </div>
+      <section className="hero">
+        <div className="eyebrow"><span className="pulse"/> SERVICIO DE CONSULTA</div>
+        <h1>Consulta de documentos<br/><em>en línea</em></h1>
+        <p>Busca un registro por DNI o número de documento y accede al archivo digital original que fue incorporado a este portal.</p>
+        <div className="inner-consult">
+          <div className="inner-title">CONSULTA DOCUMENTAL</div>
+          <form className="searchbox" onSubmit={search}>
+            <Search size={21}/>
+            <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Ingresa DNI o número de documento" required minLength={4}/>
+            <button disabled={busy}>{busy?"Consultando…":"Consultar"}</button>
+          </form>
+          <div className="privacy"><ShieldCheck size={15}/> Consulta de documentos cargados en este portal independiente.</div>
+          <div className="consult-help">
+            <strong>¿Cómo realizar una consulta?</strong>
+            <p>Escribe el número de DNI o el número de documento y pulsa <b>Consultar</b>. Si existe un registro coincidente, podrás revisar sus datos y abrir el PDF original asociado.</p>
+          </div>
+        </div>
+        <div className="public-actions">
+          <div><span className="feature-icon"><FileText/></span><strong>Archivo digital</strong><small>Acceso al PDF original incorporado al registro.</small></div>
+          <div><span className="feature-icon"><QrCode/></span><strong>Código QR</strong><small>Acceso directo al archivo digital asociado.</small></div>
+          <div><span className="feature-icon"><LockKeyhole/></span><strong>Gestión privada</strong><small>Administración separada mediante acceso protegido.</small></div>
+        </div>
+      </section>
     </section>
     {error&&<div className="notice search-notice">{error}</div>}
     {rows.map(r=><Result key={r.id} record={r}/>)}
-    <section className="feature-grid">
-      <article><div className="feature-icon"><FileText/></div><h3>Documento digital original</h3><p>Consulta el archivo PDF que fue cargado para el registro.</p></article>
-      <article><div className="feature-icon"><QrCode/></div><h3>Acceso mediante QR</h3><p>Escanea el código para abrir el archivo digital asociado.</p></article>
-      <article><div className="feature-icon"><LockKeyhole/></div><h3>Gestión privada</h3><p>Los registros se administran desde un acceso separado y protegido.</p></article>
-    </section>
-    <p className="disclaimer">Portal independiente de gestión documental. No pertenece ni representa a una entidad pública y no sustituye la validación ante la entidad emisora.</p>
+    <p className="disclaimer">Este es un portal independiente de gestión documental. No pertenece ni representa a una entidad pública y no sustituye la validación ante la entidad emisora.</p>
   </main>;
 }
 

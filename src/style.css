@@ -38,3 +38,40 @@
  .result-side{flex-wrap:wrap}
  .result-foot{padding:12px 17px;align-items:flex-start}
 }
+
+
+/* V2 — composición independiente, centrada y adaptable */
+body{background:#eef2f3}
+.public-main{position:relative;isolation:isolate;max-width:1320px;padding:30px 24px 34px;min-height:calc(100vh - 145px)}
+.public-main:before{content:"";position:fixed;inset:82px 0 0;z-index:-2;background:linear-gradient(135deg,#f4f6f6 0%,#e8edef 52%,#f8f9f9 100%)}
+.public-main:after{content:"";position:fixed;inset:82px 0 0;z-index:-1;pointer-events:none;opacity:.56;background-image:radial-gradient(#9aa7ac 1.15px,transparent 1.15px),linear-gradient(135deg,transparent 0 38%,#fff8 38% 39%,transparent 39% 100%);background-size:16px 16px,100% 100%;mask-image:linear-gradient(to bottom,#000,transparent 95%)}
+.public-shell{position:relative;max-width:1040px;margin:0 auto;padding:20px 26px 28px;border:1px solid #d2dadd;border-radius:18px;background:rgba(185,194,198,.62);box-shadow:0 22px 60px rgba(32,55,66,.15);backdrop-filter:blur(13px)}
+.public-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 17px;color:#38586b;font-size:10px;font-weight:800;letter-spacing:2px;text-align:center}
+.public-brandmark{height:52px;width:52px;border-radius:50%;border:3px solid #c5d2d7;background:linear-gradient(145deg,#fff,#edf4f6);display:grid;place-items:center;color:#0878ad;font:800 17px Manrope;box-shadow:0 4px 12px #17384a24}
+.hero{min-height:0;text-align:center;padding:27px 24px 22px;background:rgba(255,255,255,.97);border:1px solid #dce3e6;border-radius:3px;box-shadow:0 10px 28px #213c4b12;overflow:visible}
+.hero:before{display:none}
+.hero h1{font-size:clamp(31px,4.5vw,43px);margin:15px 0 10px;letter-spacing:-1.6px}
+.hero p{max-width:620px;font-size:14px}
+.inner-consult{max-width:760px;margin:22px auto 0;padding:16px 18px 17px;border:1px solid #cbd5da;background:#fff}
+.inner-title{padding:0 0 13px;border-bottom:2px solid #1680b4;color:#1876a7;font:800 15px Manrope;letter-spacing:.5px}
+.searchbox{max-width:650px;margin:18px auto 0;border-radius:5px;box-shadow:none;border-color:#cbd6dc;padding:7px 8px 7px 13px}
+.searchbox input{font-size:14px}
+.searchbox button{border-radius:5px;padding:12px 20px}
+.privacy{margin-top:12px}
+.consult-help{margin:19px 0 0;padding:15px 17px;text-align:left;border:1px solid #e0e7ea;border-left:4px solid #2b9b61;border-radius:5px;background:#f7faf9}
+.consult-help strong{font-size:12px;color:#26485b}
+.consult-help p{font-size:12px;line-height:1.6;margin:6px 0 0;color:#637784}
+.public-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px auto 0;max-width:760px}
+.public-actions>div{min-height:105px;padding:13px 14px;background:#f8fafb;border:1px solid #dce4e7;display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-content:center;text-align:left}
+.public-actions .feature-icon{height:34px;width:34px;grid-row:span 2;border-radius:5px}
+.public-actions .feature-icon svg{width:19px;height:19px}
+.public-actions strong{font:700 11px Manrope;color:#29495b;align-self:end}
+.public-actions small{font-size:10px;line-height:1.45;color:#788994;margin-top:4px}
+.ambient{position:absolute;z-index:-1;top:0;bottom:70px;width:190px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;pointer-events:none;opacity:.55}
+.ambient-left{left:0}.ambient-right{right:0}
+.ambient span{height:74px;width:74px;border:2px solid #aab6bb;border-radius:24px 24px 32px 32px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#dce3e6);color:#647985;font:800 23px Manrope;box-shadow:0 6px 16px #18384915;transform:rotate(-7deg)}
+.ambient span:nth-child(2){transform:rotate(7deg);height:88px;width:88px}
+.disclaimer{max-width:900px;margin:20px auto 0;text-align:center}
+.search-notice{max-width:800px}
+@media(max-width:900px){.ambient{width:100px}.ambient span{height:54px;width:54px;font-size:17px}.ambient span:nth-child(2){height:64px;width:64px}}
+@media(max-width:640px){.public-main{padding:18px 10px 25px}.public-shell{padding:14px 10px 16px;border-radius:13px}.public-brand{font-size:8px;letter-spacing:1.1px;gap:8px}.public-brandmark{height:43px;width:43px}.hero{padding:24px 12px 16px}.hero h1{font-size:31px}.inner-consult{padding:13px 10px}.searchbox{flex-wrap:wrap}.searchbox input{min-width:calc(100% - 40px)}.searchbox button{width:100%}.public-actions{grid-template-columns:1fr}.public-actions>div{min-height:76px}.ambient{display:none}}
