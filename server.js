@@ -71,6 +71,17 @@ const RecordSchema = new mongoose.Schema({
   modality: String,
   restriction: String,
   expiryDate: String,
+  evaluation: {
+    theoreticalModality: { type: String, default: "" },
+    theoreticalResult: { type: String, default: "" },
+    practicalModality: { type: String, default: "" },
+    practicalWeaponType: { type: String, default: "" },
+    practicalResult: { type: String, default: "" },
+    shootingWeapon: { type: String, default: "" },
+    shootingImpacts: { type: String, default: "" },
+    shootingResult: { type: String, default: "" },
+    finalResult: { type: String, default: "" }
+  },
   status: { type: String, enum: ["Registrado", "Pendiente", "No vigente"], default: "Registrado" },
   photoFileId: String,
   pdfFileId: { type: String, required: true },
@@ -101,6 +112,7 @@ function safeRecord(r) {
     id: r._id, documentNumber: r.documentNumber, dni: r.dni, expediente: r.expediente || "", identifiers: r.identifiers || [], documentType: r.documentType || "OTRO", address: r.address || "", holderName: r.holderName,
     issueDate: r.issueDate, renewalDate: r.renewalDate, modality: r.modality,
     restriction: r.restriction, expiryDate: r.expiryDate, status: r.status,
+    evaluation: r.evaluation || {},
     pdfName: r.pdfName, pdfFileId: r.pdfFileId, photoFileId: r.photoFileId, hasPhoto: Boolean(r.photoFileId)
   };
 }
@@ -111,6 +123,15 @@ async function storeFile(file, contentType) {
     stream.on("error", reject); stream.on("finish", resolve); stream.end(file.buffer);
   });
   return id.toString();
+}
+
+function readEvaluation(body = {}) {
+  const keys = [
+    "theoreticalModality", "theoreticalResult",
+    "practicalModality", "practicalWeaponType", "practicalResult",
+    "shootingWeapon", "shootingImpacts", "shootingResult", "finalResult"
+  ];
+  return Object.fromEntries(keys.map(key => [key, String(body[key] || "").trim().slice(0, 160)]));
 }
 
 function cleanValue(value) {
@@ -338,6 +359,7 @@ app.post("/api/records", auth, upload.fields([{ name: "pdf", maxCount: 1 }, { na
         modality: fields.modality || "",
         restriction: fields.restriction || "",
         expiryDate: fields.expiryDate || "",
+        evaluation: readEvaluation(req.body),
         address: "",
         documentType: "OTRO",
         identifiers: ids,
@@ -388,6 +410,7 @@ app.put("/api/records/:id", auth, upload.fields([{ name: "pdf", maxCount: 1 }, {
       if (old) await bucket.delete(new ObjectId(old)).catch(() => {});
     }
 
+    record.evaluation = readEvaluation(req.body);
     const photo = req.files?.photo?.[0];
     if (photo) {
       const old = record.photoFileId;

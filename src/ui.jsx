@@ -143,7 +143,34 @@ function Result({record:r}) {
         </div>
       </div>
     </div>
-    <div className="result-foot"><ShieldCheck size={15}/> información registrada para consulta y verificación documental. revise el PDF adjunto para acceder al documento original.</div>
+    {r.evaluation && Object.values(r.evaluation).some(value => String(value || "").trim()) && <section className="portal-evaluation">
+      <div className="portal-evaluation-heading">
+        <h3>INFORMACIÓN COMPLEMENTARIA DE EVALUACIÓN</h3>
+        <p>Datos ingresados por el administrador de este portal independiente.</p>
+      </div>
+      <div className="portal-evaluation-grid">
+        <div className="portal-evaluation-block">
+          <h4>Evaluación de conocimiento teórico</h4>
+          <div><span>Modalidad</span><strong>{r.evaluation.theoreticalModality || "—"}</strong></div>
+          <div><span>Resultado</span><strong>{r.evaluation.theoreticalResult || "—"}</strong></div>
+        </div>
+        <div className="portal-evaluation-block">
+          <h4>Evaluación de conocimiento práctico</h4>
+          <div><span>Modalidad</span><strong>{r.evaluation.practicalModality || "—"}</strong></div>
+          <div><span>Tipo de arma</span><strong>{r.evaluation.practicalWeaponType || "—"}</strong></div>
+          <div><span>Resultado</span><strong>{r.evaluation.practicalResult || "—"}</strong></div>
+        </div>
+        <div className="portal-evaluation-block">
+          <h4>Evaluación de tiro de arma de fuego</h4>
+          <div><span>Arma</span><strong>{r.evaluation.shootingWeapon || "—"}</strong></div>
+          <div><span>Impactos</span><strong>{r.evaluation.shootingImpacts || "—"}</strong></div>
+          <div><span>Resultado</span><strong>{r.evaluation.shootingResult || "—"}</strong></div>
+        </div>
+      </div>
+      {r.evaluation.finalResult && <div className="portal-evaluation-final"><span>Resultado final consignado</span><strong>{r.evaluation.finalResult}</strong></div>}
+      <p className="portal-evaluation-disclaimer">AVISO: Esta información es ingresada por el administrador del portal independiente. No es un certificado oficial, no constituye una evaluación emitida por SUCAMEC ni acredita por sí sola una licencia, autorización o habilitación. Para consultar el documento fuente, revise el PDF original mediante el enlace o código QR.</p>
+    </section>}
+    <div className="result-foot"><ShieldCheck size={15}/> Registro informativo de un portal independiente. El documento fuente es el PDF original adjunto.</div>
   </section>;
 }
 function Detail({label,value}) {
@@ -239,7 +266,16 @@ function Admin({token,onLogout}) {
     fillForm({
       documentNumber:r.documentNumber,dni:r.dni,holderName:r.holderName,issueDate:r.issueDate,
       renewalDate:r.renewalDate,modality:r.modality,expiryDate:r.expiryDate,
-      restriction:r.restriction,address:r.address,documentType:r.documentType,status:r.status
+      restriction:r.restriction,address:r.address,documentType:r.documentType,status:r.status,
+      theoreticalModality:r.evaluation?.theoreticalModality,
+      theoreticalResult:r.evaluation?.theoreticalResult,
+      practicalModality:r.evaluation?.practicalModality,
+      practicalWeaponType:r.evaluation?.practicalWeaponType,
+      practicalResult:r.evaluation?.practicalResult,
+      shootingWeapon:r.evaluation?.shootingWeapon,
+      shootingImpacts:r.evaluation?.shootingImpacts,
+      shootingResult:r.evaluation?.shootingResult,
+      finalResult:r.evaluation?.finalResult
     },r.identifiers||[]);
     document.getElementById("record-form")?.scrollIntoView({behavior:"smooth",block:"start"});
   }
@@ -277,6 +313,35 @@ function Admin({token,onLogout}) {
           {extracting&&<p className="wide muted">Analizando documento…</p>}
           {extractionNote&&<div className="wide notice">{extractionNote}</div>}
         </div>
+
+        <section className="admin-evaluation-fields wide">
+          <h3>Información complementaria de evaluación</h3>
+          <p>Completa estos datos solo si corresponde. Se mostrarán en la consulta como información ingresada en este portal independiente.</p>
+          <div className="evaluation-input-grid">
+            <fieldset>
+              <legend>Evaluación de conocimiento teórico</legend>
+              <label>Modalidad<input name="theoreticalModality" type="text" placeholder="Ej. Defensa personal"/></label>
+              <label>Resultado<input name="theoreticalResult" type="text" placeholder="Ej. Aprobado"/></label>
+            </fieldset>
+            <fieldset>
+              <legend>Evaluación de conocimiento práctico</legend>
+              <label>Modalidad<input name="practicalModality" type="text" placeholder="Ej. Defensa personal"/></label>
+              <label>Tipo de arma<input name="practicalWeaponType" type="text" placeholder="Ej. Pistola"/></label>
+              <label>Resultado<input name="practicalResult" type="text" placeholder="Ej. Aprobado"/></label>
+            </fieldset>
+            <fieldset>
+              <legend>Evaluación de tiro de arma de fuego</legend>
+              <label>Arma<input name="shootingWeapon" type="text" placeholder="Ej. Pistola"/></label>
+              <label>Impactos<input name="shootingImpacts" type="text" placeholder="Ej. 5"/></label>
+              <label>Resultado<input name="shootingResult" type="text" placeholder="Ej. Aprobado"/></label>
+            </fieldset>
+            <fieldset>
+              <legend>Resultado final</legend>
+              <label>Resultado final consignado<input name="finalResult" type="text" placeholder="Ej. Aprobado"/></label>
+            </fieldset>
+          </div>
+          <p className="evaluation-admin-disclaimer">Aviso: estos datos son informativos y los ingresa el administrador. No son un certificado oficial ni acreditan una autorización o habilitación.</p>
+        </section>
 
         {/* Datos ocultos: se completan únicamente con la extracción automática o al editar un registro. */}
         <input type="hidden" name="documentType" defaultValue="OTRO"/>
