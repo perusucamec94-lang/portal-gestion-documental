@@ -97,7 +97,7 @@ function SearchPage() {
     {error&&<div className="notice search-notice">{error}</div>}
     {rows.map(r=><Result key={r.id} record={r}/>)}
     {rows.length>0 && <button className="new-search" onClick={()=>{setRows([]);setQ("");setError("");window.scrollTo({top:0,behavior:"smooth"});}}>Nueva consulta</button>}
-    <p className="disclaimer">Este es una verificación de documentos en línea. Pertenecep a una entidad pública.</p>
+    <p className="disclaimer">Este es un servicio de verificación de documentos en línea que pertenece a una entidad pública.</p>
   </main>;
 }
 
@@ -146,7 +146,7 @@ function Result({record:r}) {
     {r.evaluation && Object.values(r.evaluation).some(value => String(value || "").trim()) && <section className="portal-evaluation">
       <div className="portal-evaluation-heading">
         <h3>INFORMACIÓN COMPLEMENTARIA DE EVALUACIÓN</h3>
-        <p>Datos ingresados por el administrador de este portal independiente.</p>
+        <p>Datos ingresados por el administrador portal SUCAMEC.</p>
       </div>
       <div className="portal-evaluation-grid">
         <div className="portal-evaluation-block">
@@ -168,9 +168,13 @@ function Result({record:r}) {
         </div>
       </div>
       {r.evaluation.finalResult && <div className="portal-evaluation-final"><span>Resultado final consignado</span><strong>{r.evaluation.finalResult}</strong></div>}
-      <p className="portal-evaluation-disclaimer">AVISO: Esta información es ingresada por el administrador del portal independiente. No es un certificado oficial, no constituye una evaluación emitida por SUCAMEC ni acredita por sí sola una licencia, autorización o habilitación. Para consultar el documento fuente, revise el PDF original mediante el enlace o código QR.</p>
+      <p className="portal-evaluation-disclaimer">REGISTROS Y CONSULTAS SUCAMEC: Ponemos a disposición del ciudadano una plataforma de consulta que permite visualizar información documental organizada para facilitar la identificación, revisión y seguimiento de registros relacionados con licencias, evaluaciones y autorizaciones.
+
+Los registros disponibles se presentan para su revisión informativa. La autenticidad, validez y vigencia de cada documento deben corroborarse mediante el documento fuente y los canales oficiales correspondientes.
+
+TRANSPARENCIA · SEGURIDAD · VERIFICACIÓN SUCAMEC.</p>
     </section>}
-    <div className="result-foot"><ShieldCheck size={15}/> Registro informativo de un portal independiente. El documento fuente es el PDF original adjunto.</div>
+    <div className="result-foot"><ShieldCheck size={15}/> Información registral y documentación oficial.</div>
   </section>;
 }
 function Detail({label,value}) {
